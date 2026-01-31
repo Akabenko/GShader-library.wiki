@@ -16,9 +16,9 @@
 | IMAGE_FORMAT_BGRA4444 | 19 |  |
 | IMAGE_FORMAT_DXT1_ONEBITALPHA | 20 |  |
 | IMAGE_FORMAT_BGRA5551 | 21 |  |
-| IMAGE_FORMAT_UV88 | 22 |  |
+| IMAGE_FORMAT_UV88 | 22 | DuDv map. |
 | IMAGE_FORMAT_UVWQ8888 | 23 |  |
 | IMAGE_FORMAT_UVLX8888 | 26 |  |
-| IMAGE_FORMAT_R32F | 27 |  |
-| IMAGE_FORMAT_RGB323232F | 28 |  |
+| IMAGE_FORMAT_R32F | 27 | Single-channel 32-bit floating point. Good choise for colored depth buffer. |
+| IMAGE_FORMAT_RGB323232F | 28 | D3D9 does not have this format. |
 | IMAGE_FORMAT_RGBA32323232F | 29 |  |
