@@ -81,3 +81,9 @@ Image formats from TF2 for `main` and `dev` Branches.
 | IMAGE_FORMAT_ATI1N | 37 |  |
 | IMAGE_FORMAT_ATI2N | 38 |  |
 
+# Other boolean enums
+Detecting of third party graphic software.
+- GSHADER
+- RESHADE
+- DGVOODOO
+- DXVK
