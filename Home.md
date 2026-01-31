@@ -1,6 +1,6 @@
 # Globals
 
-shaderlib
+[shaderlib](https://github.com/Akabenko/GShader-library/wiki/shaderlib)
 
 Enums
 
