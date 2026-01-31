@@ -1,4 +1,5 @@
-### IMAGE FORMATS
+# IMAGE FORMATS
+Image formats for all Branches.
 | Image format | Value | Description |
 |---|:---:|---|
 | IMAGE_FORMAT_I8 | 5 | Grey scaled image format. |
@@ -22,3 +23,17 @@
 | IMAGE_FORMAT_R32F | 27 | Single-channel 32-bit floating point. Good choise for colored depth buffer. |
 | IMAGE_FORMAT_RGB323232F | 28 | D3D9 does not have this format. |
 | IMAGE_FORMAT_RGBA32323232F | 29 | Useful for storing WorldPos, also for Moment Shadow Mapping, Exponential Variance Shadow Mapping (EVSM4). |
+
+### `x86-64` Image formats
+Image formats from CS:GO.
+| Image format | Value | Description |
+|---|:---:|---|
+| IMAGE_FORMAT_RG1616F | 30 |  |
+
+### `main` Image formats.
+Image formats from TF2 for `main` and `dev` Branches.
+| Image format | Value | Description |
+|---|:---:|---|
+| IMAGE_FORMAT_NV_DST16 | 30 |  |
+
+
