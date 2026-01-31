@@ -4,6 +4,7 @@ All additional Image formats for all Branches. Default image formats here: [Gmod
 <br>`-force_vendor_id 0x10DE` `-force_device_id 0x0200` `-tools`.<br>
 Or on any DirectX or operating systems — Windows or Linux:
 `+mat_dxlevel` `90`/`95`(`92`).
+<br>More IDs: [Really old list of GPU PCI IDs](https://gist.github.com/aras-p/980567299587e9616bd05a5496d70bcb#file-gpu_ids-cpp-L31).
 
 | Image format | Value | Description |
 |---|:---:|---|
