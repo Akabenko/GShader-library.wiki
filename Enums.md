@@ -47,8 +47,25 @@ Image formats from CS:GO.
 | IMAGE_FORMAT_D24FS8 | 46 |  |
 | IMAGE_FORMAT_D16_SHADOW | 47 |  |
 | IMAGE_FORMAT_D24X8_SHADOW | 48 |  |
-| IMAGE_FORMAT_LINEAR_BGRX888 | 49 |  |
+| IMAGE_FORMAT_LINEAR_BGRX888 | 49 | Supporting these specific formats as non-tiled for procedural cpu access. |
 | IMAGE_FORMAT_LINEAR_RGBA8888 | 50 |  |
+| IMAGE_FORMAT_LINEAR_ABGR8888 | 51 |  |
+| IMAGE_FORMAT_LINEAR_ARGB8888 | 52 |  |
+| IMAGE_FORMAT_LINEAR_BGRA8888 | 53 |  |
+| IMAGE_FORMAT_LINEAR_BGR888 | 54 | todo fix |
+| IMAGE_FORMAT_LINEAR_BGR888 | 55 | todo fix |
+| IMAGE_FORMAT_LINEAR_BGRX5551 | 56 |  |
+| IMAGE_FORMAT_LINEAR_I8 | 57 |  |
+| IMAGE_FORMAT_LINEAR_RGBA16161616 | 58 |  |
+| IMAGE_FORMAT_LINEAR_A8 | 59 |  |
+| IMAGE_FORMAT_LINEAR_DXT1 | 60 |  |
+| IMAGE_FORMAT_LINEAR_DXT3 | 61 |  |
+| IMAGE_FORMAT_LINEAR_DXT5 | 62 |  |
+| IMAGE_FORMAT_LE_BGRX8888 | 63 |  |
+| IMAGE_FORMAT_LE_BGRA8888 | 64 |  |
+| IMAGE_FORMAT_DXT1_RUNTIME | 65 |  |
+| IMAGE_FORMAT_DXT5_RUNTIME | 66 |  |
+| IMAGE_FORMAT_INTZ | 67 | 24-bit depth, 8-bit stencil. Allow to read Hardware Depth as Colored pixel texture.<br>You can override projectedtexture shadowmap D16, using this format and get visible image. |
 
 ### `main` Image formats.
 Image formats from TF2 for `main` and `dev` Branches.
