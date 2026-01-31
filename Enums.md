@@ -2,8 +2,8 @@
 All additional Image formats for all Branches. Default image formats here: [Gmod wiki IMAGE_FORMAT](https://wiki.facepunch.com/gmod/Enums/IMAGE_FORMAT).
 | Image format | Value | Description |
 |---|:---:|---|
-| IMAGE_FORMAT_I8 | 5 | Grey scaled image format. Useful for first pass of SSAO shader (without filtering by weights). |
-| IMAGE_FORMAT_IA88 | 6 | Grey scaled image format with 8 bit alpha. |
+| IMAGE_FORMAT_I8 | 5 | Grey scaled image format. Useful for first pass of SSAO shader (without filtering by weights). **Doesn't work correctly on Linux and Proton.** |
+| IMAGE_FORMAT_IA88 | 6 | Grey scaled image format with 8 bit alpha. **Doesn't work correctly on Linux and Proton.** |
 | IMAGE_FORMAT_P8 | 7 | Paletted format (written using CPU). Perhaps the texture can be manually assembled bytes,<br>Vtf Editor does **not support** saving in P8 format. Not avable for `POSIX`. |
 | IMAGE_FORMAT_A8 | 8 | 8 bit alpha format. |
 | IMAGE_FORMAT_BGR888_BLUESCREEEN | 9 | **.vtf** format. |
