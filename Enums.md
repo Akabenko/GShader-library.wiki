@@ -37,7 +37,7 @@ Image formats from CS:GO.
 | IMAGE_FORMAT_RGBA1010102 | 36 | 10 bit-per component render targets. Not avable for `POSIX`. |
 | IMAGE_FORMAT_BGRA1010102 | 37 | Not avable for `POSIX`. |
 | IMAGE_FORMAT_R16F | 38 | Not avable for `POSIX`. |
-| IMAGE_FORMAT_D16 | 39 | Hardware 16 bit Depth texture format for shadow depth mapping. Texture with this format can only be seen when using [RenderDoc graphics debugger](https://renderdoc.org/). |
+| IMAGE_FORMAT_D16 | 39 | Hardware 16 bit Depth texture format for shadow depth mapping. Texture used depth format can only be seen using [RenderDoc graphics debugger](https://renderdoc.org/). |
 | IMAGE_FORMAT_D15S1 | 40 |  |
 | IMAGE_FORMAT_D32 | 41 | Great choice for hadrware shadow maps and CSM with Hardware PCF filtering. **But it not works.** So you can use `IMAGE_FORMAT_D24X8_SHADOW`. Not avable for `POSIX`. |
 | IMAGE_FORMAT_D24S8 | 42 |  |
