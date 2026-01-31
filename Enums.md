@@ -1,5 +1,10 @@
 # IMAGE FORMATS
 All additional Image formats for all Branches. Default image formats here: [Gmod wiki IMAGE_FORMAT](https://wiki.facepunch.com/gmod/Enums/IMAGE_FORMAT).
+<br>Perhaps some formats will work when forcing the parameters of other video cards and manufacturers:
+`-force_vendor_id 0x10DE` `-force_device_id 0x0200` `-tools`.<br>
+Or on any DirectX or operating systems — Windows or Linux:
+`+mat_dxlevel` `90`/`95`(`92`).
+
 | Image format | Value | Description |
 |---|:---:|---|
 | IMAGE_FORMAT_I8 | 5 | Grey scaled image format. Useful for first pass of SSAO shader (without filtering by packed depth as weights). **Doesn't work correctly on Linux and Proton.** |
