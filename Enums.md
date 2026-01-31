@@ -67,7 +67,7 @@ Image formats from CS:GO.
 | IMAGE_FORMAT_DXT5_RUNTIME | 66 |  |
 | IMAGE_FORMAT_INTZ | 67 | 24-bit depth, 8-bit stencil. Allow to read Hardware Depth as Colored pixel texture.<br>You can override projectedtexture shadowmap D16, using this format and get visible image. |
 
-### `main` Image formats.
+### `main` Image formats
 Image formats from TF2 for `main` and `dev` Branches.
 | Image format | Value | Description |
 |---|:---:|---|
