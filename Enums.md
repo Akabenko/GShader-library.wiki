@@ -32,8 +32,8 @@ Image formats from CS:GO.
 | IMAGE_FORMAT_RG3232F | 31 |  |
 | IMAGE_FORMAT_RGBX8888 | 32 |  |
 | IMAGE_FORMAT_NV_NULL | 33 | Dummy format which takes no video memory. Used as dummy colored `pTexture` for writing `pDepthTexture`, using [C++ function from Source SDK 2013](https://github.com/ValveSoftware/source-sdk-2013/blob/7191ecc418e28974de8be3a863eebb16b974a7ef/src/public/materialsystem/imaterialsystem.h#L1461):<br>`virtual void PushRenderTargetAndViewport( ITexture *pTexture, ITexture *pDepthTexture, int nViewX, int nViewY, int nViewW, int nViewH ) = 0;`  |
-| IMAGE_FORMAT_ATI1N | 34 | Two-surface ATI1N format. |
-| IMAGE_FORMAT_ATI2N | 35 | One-surface ATI2N / DXN format. |
+| IMAGE_FORMAT_ATI1N | 34 | Two-surface ATI1N **.vtf** format. |
+| IMAGE_FORMAT_ATI2N | 35 | One-surface ATI2N / DXN format. **.vtf** texture format for bump texture. Third layer should be calculated from `.xy`, but `.z` layer is always white. So you can use it in custom shaders and calculate `.z` manual, using `HLSL` |
 | IMAGE_FORMAT_RGBA1010102 | 36 | 10 bit-per component render targets. |
 | IMAGE_FORMAT_BGRA1010102 | 37 |  |
 | IMAGE_FORMAT_R16F | 38 |  |
@@ -45,8 +45,8 @@ Image formats from CS:GO.
 | IMAGE_FORMAT_D24X8 | 44 |  |
 | IMAGE_FORMAT_D24X4S4 | 45 |  |
 | IMAGE_FORMAT_D24FS8 | 46 |  |
-| IMAGE_FORMAT_D16_SHADOW | 47 | Hardware depth format, used by ProjectTextures. Same as IMAGE_FORMAT_D16. |
-| IMAGE_FORMAT_D24X8_SHADOW | 48 | 24 bit depth, 8 bit stencil. For example you can updade ProjectTexture shadowmap from D16, D24X8. |
+| IMAGE_FORMAT_D16_SHADOW | 47 | Hardware depth format, used by ProjectTextures. Same as `IMAGE_FORMAT_D16`. |
+| IMAGE_FORMAT_D24X8_SHADOW | 48 | 24 bit depth, 8 bit stencil. For example you can updade ProjectTexture shadowmap from `IMAGE_FORMAT_D24X8_SHADOW` to `IMAGE_FORMAT_D24X8_SHADOW`. |
 | IMAGE_FORMAT_LINEAR_BGRX888 | 49 | Supporting these specific formats as non-tiled for procedural cpu access. |
 | IMAGE_FORMAT_LINEAR_RGBA8888 | 50 |  |
 | IMAGE_FORMAT_LINEAR_ABGR8888 | 51 |  |
