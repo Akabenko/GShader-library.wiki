@@ -73,7 +73,7 @@ Image formats from TF2 for `main` and `dev` Branches.
 |---|:---:|---|
 | IMAGE_FORMAT_NV_DST16 | 30 |  |
 | IMAGE_FORMAT_NV_DST24 | 31 |  |
-| IMAGE_FORMAT_NV_INTZ | 32 |  |
+| IMAGE_FORMAT_NV_INTZ | 32 | Same as `IMAGE_FORMAT_INTZ`. |
 | IMAGE_FORMAT_NV_RAWZ | 33 |  |
 | IMAGE_FORMAT_ATI_DST16 | 34 |  |
 | IMAGE_FORMAT_ATI_DST24 | 35 |  |
