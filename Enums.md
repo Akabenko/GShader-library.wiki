@@ -28,18 +28,18 @@ All additional Image formats for all Branches. Default image formats here: [Gmod
 Image formats from CS:GO.
 | Image format | Value | Description |
 |---|:---:|---|
-| IMAGE_FORMAT_RG1616F | 30 | `IMAGE_FORMAT_RG1616F` and `IMAGE_FORMAT_RG3232F` would be a great format for Variance Shadow Maps (VSM shadow filtering), as well as for Dual paraboloid point lights. **But it doesn't work.**<br>VSM layers:<br>`.R` - Depth<br>`.G` - Depth^2 |
-| IMAGE_FORMAT_RG3232F | 31 |  |
+| IMAGE_FORMAT_RG1616F | 30 | `IMAGE_FORMAT_RG1616F` and `IMAGE_FORMAT_RG3232F` would be a great format for Variance Shadow Maps (VSM shadow filtering), as well as for Dual paraboloid point lights. **But it doesn't work.** Not avable for `POSIX`. <br>VSM layers:<br>`.R` - Depth<br>`.G` - Depth^2 |
+| IMAGE_FORMAT_RG3232F | 31 | Not avable for `POSIX`. |
 | IMAGE_FORMAT_RGBX8888 | 32 | **.vtf** format. |
 | IMAGE_FORMAT_NV_NULL | 33 | Dummy format which takes no video memory. Used as dummy colored `pTexture` for writing `pDepthTexture`, using [C++ function from Source SDK 2013](https://github.com/ValveSoftware/source-sdk-2013/blob/7191ecc418e28974de8be3a863eebb16b974a7ef/src/public/materialsystem/imaterialsystem.h#L1461):<br>`virtual void PushRenderTargetAndViewport( ITexture *pTexture, ITexture *pDepthTexture, int nViewX, int nViewY, int nViewW, int nViewH ) = 0;`  |
 | IMAGE_FORMAT_ATI1N | 34 | Two-surface ATI1N **.vtf** format. |
 | IMAGE_FORMAT_ATI2N | 35 | One-surface ATI2N / DXN format. **.vtf** texture format for bump texture. Third layer should be calculated from `.xy`, but `.z` layer is always white. So you can use it in custom shaders and calculate `.z` manual, using `HLSL` |
-| IMAGE_FORMAT_RGBA1010102 | 36 | 10 bit-per component render targets. |
-| IMAGE_FORMAT_BGRA1010102 | 37 |  |
-| IMAGE_FORMAT_R16F | 38 |  |
+| IMAGE_FORMAT_RGBA1010102 | 36 | 10 bit-per component render targets. Not avable for `POSIX`. |
+| IMAGE_FORMAT_BGRA1010102 | 37 | Not avable for `POSIX`. |
+| IMAGE_FORMAT_R16F | 38 | Not avable for `POSIX`. |
 | IMAGE_FORMAT_D16 | 39 |  |
 | IMAGE_FORMAT_D15S1 | 40 |  |
-| IMAGE_FORMAT_D32 | 41 | Great choice for hadrware shadow maps and CSM with Hardware PCF filtering. **But it not works.** |
+| IMAGE_FORMAT_D32 | 41 | Great choice for hadrware shadow maps and CSM with Hardware PCF filtering. **But it not works.** Not avable for `POSIX`. |
 | IMAGE_FORMAT_D24S8 | 42 |  |
 | IMAGE_FORMAT_LINEAR_D24S8 | 43 |  |
 | IMAGE_FORMAT_D24X8 | 44 |  |
