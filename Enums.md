@@ -4,7 +4,7 @@ All additional Image formats for all Branches. Default image formats here: [Gmod
 |---|:---:|---|
 | IMAGE_FORMAT_I8 | 5 | Grey scaled image format. |
 | IMAGE_FORMAT_IA88 | 6 | Grey scaled image format with 8 bit alpha. |
-| IMAGE_FORMAT_P8 | 7 | Paletted format (written using CPU). Perhaps the texture can be manually assembled bytes,<br>Vtf Editor does **not support** saving in P8 format. |
+| IMAGE_FORMAT_P8 | 7 | Paletted format (written using CPU). Perhaps the texture can be manually assembled bytes,<br>Vtf Editor does **not support** saving in P8 format. Not avable for `POSIX`. |
 | IMAGE_FORMAT_A8 | 8 | 8 bit alpha format. |
 | IMAGE_FORMAT_BGR888_BLUESCREEEN | 9 | **.vtf** format. |
 | IMAGE_FORMAT_BGR888_BLUESCREEEN | 10 | **.vtf** format. |
@@ -30,7 +30,7 @@ Image formats from CS:GO.
 |---|:---:|---|
 | IMAGE_FORMAT_RG1616F | 30 | `IMAGE_FORMAT_RG1616F` and `IMAGE_FORMAT_RG3232F` would be a great format for Variance Shadow Maps (VSM shadow filtering), as well as for Dual paraboloid point lights. **But it doesn't work.** Not avable for `POSIX`. <br>VSM layers:<br>`.R` - Depth<br>`.G` - Depth^2 |
 | IMAGE_FORMAT_RG3232F | 31 | Not avable for `POSIX`. |
-| IMAGE_FORMAT_RGBX8888 | 32 | **.vtf** format. |
+| IMAGE_FORMAT_RGBX8888 | 32 | **.vtf** format. Not avable for `POSIX`. |
 | IMAGE_FORMAT_NV_NULL | 33 | Dummy format which takes no video memory. Used as dummy colored `pTexture` for writing `pDepthTexture`, using [C++ function from Source SDK 2013](https://github.com/ValveSoftware/source-sdk-2013/blob/7191ecc418e28974de8be3a863eebb16b974a7ef/src/public/materialsystem/imaterialsystem.h#L1461):<br>`virtual void PushRenderTargetAndViewport( ITexture *pTexture, ITexture *pDepthTexture, int nViewX, int nViewY, int nViewW, int nViewH ) = 0;`  |
 | IMAGE_FORMAT_ATI1N | 34 | Two-surface ATI1N **.vtf** format. |
 | IMAGE_FORMAT_ATI2N | 35 | One-surface ATI2N / DXN format. **.vtf** texture format for bump texture. Third layer should be calculated from `.xy`, but `.z` layer is always white. So you can use it in custom shaders and calculate `.z` manual, using `HLSL` |
