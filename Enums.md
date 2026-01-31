@@ -29,6 +29,26 @@ Image formats from CS:GO.
 | Image format | Value | Description |
 |---|:---:|---|
 | IMAGE_FORMAT_RG1616F | 30 |  |
+| IMAGE_FORMAT_RG3232F | 31 |  |
+| IMAGE_FORMAT_RGBX8888 | 32 |  |
+| IMAGE_FORMAT_NV_NULL | 33 | Dummy format which takes no video memory. |
+| IMAGE_FORMAT_ATI1N | 34 | Two-surface ATI1N format |
+| IMAGE_FORMAT_ATI2N | 35 | One-surface ATI2N / DXN format |
+| IMAGE_FORMAT_RGBA1010102 | 36 | 10 bit-per component render targets |
+| IMAGE_FORMAT_BGRA1010102 | 37 |  |
+| IMAGE_FORMAT_R16F | 38 |  |
+| IMAGE_FORMAT_D16 | 39 |  |
+| IMAGE_FORMAT_D15S1 | 40 |  |
+| IMAGE_FORMAT_D32 | 41 |  |
+| IMAGE_FORMAT_D24S8 | 42 |  |
+| IMAGE_FORMAT_LINEAR_D24S8 | 43 |  |
+| IMAGE_FORMAT_D24X8 | 44 |  |
+| IMAGE_FORMAT_D24X4S4 | 45 |  |
+| IMAGE_FORMAT_D24FS8 | 46 |  |
+| IMAGE_FORMAT_D16_SHADOW | 47 |  |
+| IMAGE_FORMAT_D24X8_SHADOW | 48 |  |
+| IMAGE_FORMAT_LINEAR_BGRX888 | 49 |  |
+| IMAGE_FORMAT_LINEAR_RGBA8888 | 50 |  |
 
 ### `main` Image formats.
 Image formats from TF2 for `main` and `dev` Branches.
