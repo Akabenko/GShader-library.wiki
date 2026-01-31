@@ -44,7 +44,7 @@ Image formats from CS:GO.
 | IMAGE_FORMAT_LINEAR_D24S8 | 43 |  |
 | IMAGE_FORMAT_D24X8 | 44 |  |
 | IMAGE_FORMAT_D24X4S4 | 45 |  |
-| IMAGE_FORMAT_D24FS8 | 46 |  |
+| IMAGE_FORMAT_D24FS8 | 46 | X360 format. |
 | IMAGE_FORMAT_D16_SHADOW | 47 | Hardware depth format, used by ProjectTextures. Same as `IMAGE_FORMAT_D16`. |
 | IMAGE_FORMAT_D24X8_SHADOW | 48 | 24 bit depth, 8 bit stencil. For example you can updade ProjectTexture shadowmap from `IMAGE_FORMAT_D24X8_SHADOW` to `IMAGE_FORMAT_D24X8_SHADOW`.<br>`-tools` command line param force this format for shadowmaps. |
 | IMAGE_FORMAT_LINEAR_BGRX888 | 49 | Supporting these specific formats as non-tiled for procedural cpu access. |
