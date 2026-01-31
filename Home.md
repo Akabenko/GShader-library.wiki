@@ -2,7 +2,7 @@
 
 [shaderlib](https://github.com/Akabenko/GShader-library/wiki/shaderlib)
 
-Enums
+[Enums](https://github.com/Akabenko/GShader-library/wiki/Enums)
 
 RenderTargets
 
