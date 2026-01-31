@@ -31,7 +31,7 @@ Image formats from CS:GO.
 | IMAGE_FORMAT_RG1616F | 30 | `IMAGE_FORMAT_RG1616F` and `IMAGE_FORMAT_RG3232F` would be a great format for Variance Shadow Maps (VSM shadow filtering), as well as for Dual paraboloid point lights. **But it doesn't work.**<br>VSM layers:<br>`.R` - Depth<br>`.G` - Depth^2 |
 | IMAGE_FORMAT_RG3232F | 31 |  |
 | IMAGE_FORMAT_RGBX8888 | 32 |  |
-| IMAGE_FORMAT_NV_NULL | 33 | Dummy format which takes no video memory. |
+| IMAGE_FORMAT_NV_NULL | 33 | Dummy format which takes no video memory. Used as dummy colored `pTexture` for writing `pDepthTexture`, using [C++ function from Source SDK 2013](https://github.com/ValveSoftware/source-sdk-2013/blob/7191ecc418e28974de8be3a863eebb16b974a7ef/src/public/materialsystem/imaterialsystem.h#L1461):<br>`virtual void PushRenderTargetAndViewport( ITexture *pTexture, ITexture *pDepthTexture, int nViewX, int nViewY, int nViewW, int nViewH ) = 0;`  |
 | IMAGE_FORMAT_ATI1N | 34 | Two-surface ATI1N format. |
 | IMAGE_FORMAT_ATI2N | 35 | One-surface ATI2N / DXN format. |
 | IMAGE_FORMAT_RGBA1010102 | 36 | 10 bit-per component render targets. |
