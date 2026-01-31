@@ -1,5 +1,5 @@
 # IMAGE FORMATS
-All additional Image formats for all Branches. Default image formats: [Gmod wiki IMAGE_FORMAT](https://wiki.facepunch.com/gmod/Enums/IMAGE_FORMAT).
+All additional Image formats for all Branches. Default image formats here: [Gmod wiki IMAGE_FORMAT](https://wiki.facepunch.com/gmod/Enums/IMAGE_FORMAT).
 | Image format | Value | Description |
 |---|:---:|---|
 | IMAGE_FORMAT_I8 | 5 | Grey scaled image format. |
