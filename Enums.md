@@ -71,7 +71,7 @@ Image formats from CS:GO.
 Image formats from TF2 for `main` and `dev` Branches.
 | Image format | Value | Description |
 |---|:---:|---|
-| IMAGE_FORMAT_NV_DST16 | 30 |  |
+| IMAGE_FORMAT_NV_DST16 | 30 | Hardware 16 bit Depth texture format for shadow depth mapping. Used in [ProjectedTexture](https://wiki.facepunch.com/gmod/Global.ProjectedTexture). |
 | IMAGE_FORMAT_NV_DST24 | 31 |  |
 | IMAGE_FORMAT_NV_INTZ | 32 | Same as `IMAGE_FORMAT_INTZ`. |
 | IMAGE_FORMAT_NV_RAWZ | 33 |  |
