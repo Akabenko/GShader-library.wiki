@@ -28,25 +28,25 @@ Image formats for all Branches.
 Image formats from CS:GO.
 | Image format | Value | Description |
 |---|:---:|---|
-| IMAGE_FORMAT_RG1616F | 30 |  |
+| IMAGE_FORMAT_RG1616F | 30 | `IMAGE_FORMAT_RG1616F` and `IMAGE_FORMAT_RG3232F` would be a great format for Variance Shadow Maps (VSM shadow filtering), as well as for Dual paraboloid point lights. **But it doesn't work.**<br>VSM layers:<br>`.R` - Depth<br>`.G` - Depth^2 |
 | IMAGE_FORMAT_RG3232F | 31 |  |
 | IMAGE_FORMAT_RGBX8888 | 32 |  |
 | IMAGE_FORMAT_NV_NULL | 33 | Dummy format which takes no video memory. |
-| IMAGE_FORMAT_ATI1N | 34 | Two-surface ATI1N format |
-| IMAGE_FORMAT_ATI2N | 35 | One-surface ATI2N / DXN format |
-| IMAGE_FORMAT_RGBA1010102 | 36 | 10 bit-per component render targets |
+| IMAGE_FORMAT_ATI1N | 34 | Two-surface ATI1N format. |
+| IMAGE_FORMAT_ATI2N | 35 | One-surface ATI2N / DXN format. |
+| IMAGE_FORMAT_RGBA1010102 | 36 | 10 bit-per component render targets. |
 | IMAGE_FORMAT_BGRA1010102 | 37 |  |
 | IMAGE_FORMAT_R16F | 38 |  |
 | IMAGE_FORMAT_D16 | 39 |  |
 | IMAGE_FORMAT_D15S1 | 40 |  |
-| IMAGE_FORMAT_D32 | 41 |  |
+| IMAGE_FORMAT_D32 | 41 | Great choice for hadrware shadow maps. But it not works. |
 | IMAGE_FORMAT_D24S8 | 42 |  |
 | IMAGE_FORMAT_LINEAR_D24S8 | 43 |  |
 | IMAGE_FORMAT_D24X8 | 44 |  |
 | IMAGE_FORMAT_D24X4S4 | 45 |  |
 | IMAGE_FORMAT_D24FS8 | 46 |  |
-| IMAGE_FORMAT_D16_SHADOW | 47 |  |
-| IMAGE_FORMAT_D24X8_SHADOW | 48 |  |
+| IMAGE_FORMAT_D16_SHADOW | 47 | Hardware depth format, used by ProjectTextures. Same as IMAGE_FORMAT_D16. |
+| IMAGE_FORMAT_D24X8_SHADOW | 48 | 24 bit depth, 8 bit stencil. For example you can updade ProjectTexture shadowmap from D16, D24X8. |
 | IMAGE_FORMAT_LINEAR_BGRX888 | 49 | Supporting these specific formats as non-tiled for procedural cpu access. |
 | IMAGE_FORMAT_LINEAR_RGBA8888 | 50 |  |
 | IMAGE_FORMAT_LINEAR_ABGR8888 | 51 |  |
@@ -72,5 +72,4 @@ Image formats from TF2 for `main` and `dev` Branches.
 | Image format | Value | Description |
 |---|:---:|---|
 | IMAGE_FORMAT_NV_DST16 | 30 |  |
-
 
