@@ -39,7 +39,7 @@ Image formats from CS:GO.
 | IMAGE_FORMAT_R16F | 38 |  |
 | IMAGE_FORMAT_D16 | 39 |  |
 | IMAGE_FORMAT_D15S1 | 40 |  |
-| IMAGE_FORMAT_D32 | 41 | Great choice for hadrware shadow maps. But it not works. |
+| IMAGE_FORMAT_D32 | 41 | Great choice for hadrware shadow maps and CSM with Hardware PCF filtering. **But it not works.** |
 | IMAGE_FORMAT_D24S8 | 42 |  |
 | IMAGE_FORMAT_LINEAR_D24S8 | 43 |  |
 | IMAGE_FORMAT_D24X8 | 44 |  |
