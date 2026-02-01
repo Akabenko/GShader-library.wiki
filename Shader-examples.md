@@ -39,6 +39,7 @@ screenspace_general
 ```lua
 local mat_zbuffer = Material("my_z_buffer")
 
+local cam_dist = 10500
 local scale = 2 -- config
 local ortho_scale = shadowmap_size * scale
 
@@ -59,6 +60,16 @@ hook.Add("PreRender", "MyShadowMapping", function()
     local sun_info = util.GetSunInfo()
     if !sun_info then return end
     local L = sun_info.direction
+
+    local eyepos = EyePos()
+    local sun_angle = direction:Angle()
+    local shadows_pitch = sun_angle.pitch
+    local shadows_yaw = sun_angle.yaw
+    local shadows_roll = sun_angle.roll
+    local LookAt = Angle(shadows_pitch,shadows_yaw,shadows_roll)
+    local LookAt_dir = LookAt:Forward()
+    viewSetup.angles = ( (eyepos - LookAt_dir ) - eyepos):Angle()
+    viewSetup.origin = eyepos - LookAt_dir * cam_dist
 
     render.MaterialOverride( mat_zbuffer )
     render.BrushMaterialOverride( mat_zbuffer )
