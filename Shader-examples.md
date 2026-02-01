@@ -274,5 +274,6 @@ Bugs:
 - Lack of alpha testing. Easy way to fix use Hardware Shadowmaps and second arg of `ModelMaterialOverride` ([request #2854](https://github.com/Facepunch/garrysmod-requests/issues/2854)) or build meshes manual, using NikNaks.
 - Decals are written in the Z-Buffer. Need to write `COLOR0` as dummy texture and writed `Z-Buffer` to `COLOR1`.
 - Halos breaks shadowmap, drawed using `render.RenderView`. [request #2388](https://github.com/Facepunch/garrysmod/pull/2388). But you can override Halo function.
+- Shadow writes to Fog. Use [_rt_BumpFog](https://github.com/Akabenko/GShader-library/wiki/RenderTargets#_rt_bumpfog) to avoid this.
 
-
+Once you've done all this, you can add shadow filtering like software PCF, VSM, EVSM, MSM and more complex algorithms like CSM or RSM.
