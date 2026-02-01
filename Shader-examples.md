@@ -44,6 +44,8 @@ hook.Add("PreRender", "MyShadowMapping", function()
     render.ModelMaterialOverride( mat_zbuffer )
     render.WorldMaterialOverride( mat_zbuffer )
     
+    local ViewProj = shaderlib.GetViewProjOrthoMatrix( viewSetup )
+    hook.Run("PreDrawMyShadowMap", ViewProj)
     render.RenderView( viewSetup )
     
     render.MaterialOverride()
@@ -58,6 +60,10 @@ end)
 ```lua
 local mat_shadowmapping = Material("pp/my_shadowmapping")
 local screentexture = render.GetScreenEffectTexture()
+
+hook.Add("PreDrawMyShadowMap, "MyShadowMapping", function( ViewProj )
+    mat_shadowmapping:SetMatrix( "$viewprojmat", ViewProj )
+end)
 
 hook.Add("RenderScreenspaceEffects", "MyShadowMapping", function()
     render.UpdateScreenEffectTexture()
