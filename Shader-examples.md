@@ -65,7 +65,7 @@ end)
 
 sampler WorldPosBuffer      : register( s0 );
 sampler NormalBuffer        : register( s1 );
-sampler ShadowMap           : register( s2 );
+sampler ShadowMapTex        : register( s2 );
 
 const float3 L      : register( c0 );
 const float g_bias  : register( c1 );
@@ -97,7 +97,7 @@ half4 main( PS_INPUT I ) : COLOR
     float2 shadowCoord = projPos.xy;
     shadowCoord = shadowCoord * 0.5 * 0.5;
 
-    float shadowMap = tex2Dlod( ShadowMap, float4(shadowCoord, 0, 0) ).x;
+    float shadowMap = tex2Dlod( ShadowMapTex, float4(shadowCoord, 0, 0) ).x;
 
     half shadows = projPos.z + g_bias > shadowMap;
 
