@@ -15,5 +15,29 @@ GetRenderTargetEx( "_rt_MyShadowMap, ScrW(), ScrH(),
 
 2. Create shader to write ProjPosZ (Z-Buffer). Default [DepthWrite](https://wiki.facepunch.com/gmod/Shaders/DepthWrite) shader not allow to use Ortho projection [#2968 request](https://github.com/Facepunch/garrysmod-requests/issues/2968), thats why he store ProjPosW. This is perspective distortion. Ortho projection has no perspective distortion, thats why DepthWrite will force white screen, using ortho — number `1`.
 
+3. Render Scene. You can make it manual, using [NikNaks](https://github.com/Nak2/NikNaks/tree/main) or using [render.RenderView](https://wiki.facepunch.com/gmod/render.RenderView)
+```
+local mat_zbuffer = Material("shadowmapping_z_buffer")
+
+local viewSetup = {
+
+}
+
+hook.Add("PreRender", "MyShadowMapping", function()
+    render.BrushMaterialOverride( mat_zbuffer )
+    render.MaterialOverride( mat_zbuffer )
+    render.ModelMaterialOverride( mat_zbuffer )
+    render.WorldMaterialOverride( mat_zbuffer )
+    
+    render.RenderView( viewSetup )
+    
+    render.BrushMaterialOverride()
+    render.MaterialOverride()
+    render.ModelMaterialOverride()
+    render.WorldMaterialOverride()
+end)
+```
+
+
 
 
