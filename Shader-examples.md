@@ -270,3 +270,9 @@ end)
 </details>
 
 
+Bugs:
+- Lack of alpha testing. Easy way to fix use Hardware Shadowmaps and second arg of `ModelMaterialOverride` ([request #2854](https://github.com/Facepunch/garrysmod-requests/issues/2854)) or build meshes manual, using NikNaks.
+- Decals are written in the Z-Buffer. Need to write `COLOR0` as dummy texture and writed `Z-Buffer` to `COLOR1`.
+- Halos breaks shadowmap, drawed using `render.RenderView`. [request #2388](https://github.com/Facepunch/garrysmod/pull/2388). But you can override Halo function.
+
+
