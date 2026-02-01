@@ -54,7 +54,55 @@ hook.Add("PreRender", "MyShadowMapping", function()
     render.WorldMaterialOverride()
 end)
 ```
+
 4. Make shader of deferred shadowmapping.
+```hlsl
+#include "common_octahedron_encoding.h"
+
+sampler WorldPosBuffer      : register( s0 );
+sampler NormalBuffer        : register( s1 );
+sampler ShadowMap           : register( s2 );
+
+const float3 L      : register( c0 );
+const float g_bias  : register( c1 );
+
+struct PS_INPUT
+{
+	float2 pPos                     : VPOS;
+	float2 vTexCoord                : TEXCOORD0;
+};
+
+const float3x4 ShadowMatrix         : register( c11 );
+
+half4 main( PS_INPUT I ) : COLOR
+{
+    float4 uv = float4(I.vTexCoord,0,0);
+
+    float4 wpdepth = tex2Dlod(WorldPosBuffer, uv);
+    float depth = wpdepth.a;
+
+    [BRANCH]
+    if ( depth == 0.00025) discard; // avoid drawing shadows on sky
+
+    float3 worldPos = 1/wpdepth.xyz;
+    float3 N = Decode(tex2Dlod(NormalBuffer, uv).xy);
+    float NDotL = saturate(dot(N, L)); // lighting by normals
+
+    float3 projPos = mul( float4(worldPos, 1), ShadowMatrix );
+
+    float2 shadowCoord = projPos.xy;
+    shadowCoord = shadowCoord * 0.5 * 0.5;
+
+    float shadowMap = tex2Dlod( ShadowMap, float4(shadowCoord, 0, 0) ).x;
+
+    float shadows = projPos.z > shadowMap;
+
+    shadows *= NDotL;
+
+    return half4(shadows.xxx,1);
+};
+
+```
 
 5. Draw shader of deferred shadowmapping.
 ```lua
