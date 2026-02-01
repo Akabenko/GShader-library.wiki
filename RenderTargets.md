@@ -20,6 +20,10 @@ GetRenderTargetEx( render.GetResolvedFullFrameDepth():GetName(), ScrW(), ScrH(),
 )
 ```
 Every rendertarget can be can be overwritten. But only one time.
+Returning `true` of [GM:NeedsDepthPass()](https://wiki.facepunch.com/gmod/GM:NeedsDepthPass) force to make double render of scene and write `W-Buffer`:
+```lua
+hook.Add("NeedsDepthPass", "shaderlib", function() return true end)
+```
 
 # `_rt_WPDepth`
 This is rendertarget with stored `WorldPos` and normalized `W-Buffer`, taken from `_rt_ResolvedFullFrameDepth`. `IMAGE_FORMAT_RGBA32323232F`.
