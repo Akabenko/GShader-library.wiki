@@ -59,9 +59,9 @@ This rt store packed reconstructed `WorldNormals` and packed reconstructed `Tang
 - `WorldNormals` packed using [Octahedron normal vector encoding](https://knarkowicz.wordpress.com/2014/04/16/octahedron-normal-vector-encoding/).
 - `Tangents` packed using [Diamond Encoding](https://www.jeremyong.com/graphics/2023/01/09/tangent-spaces-and-diamond-encoding/).
 
-GShader library allow to select:
-<br>method of reconstruction to user:
-- Simple (ddx, ddy)
+GShader library allow to select to user:
+<br>Method of reconstruction:
+- Simple (using [ddx](https://learn.microsoft.com/ru-ru/windows/win32/direct3dhlsl/dx-graphics-hlsl-ddx), [ddy](https://learn.microsoft.com/ru-ru/windows/win32/direct3dhlsl/dx-graphics-hlsl-ddy))
 - 3TAP of `tex2Dlod`
 - 4TAP of `tex2Dlod`
 - [Improved](https://wickedengine.net/2019/09/improved-normal-reconstruction-from-depth/)
