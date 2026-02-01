@@ -30,7 +30,7 @@ Without normalizing of resolved depth sky is a:
 ```hlsl
 bool sky = depth == 1;
 ```
-
+But this not means, that `1` is last value of depth buffer. After `1` here other numbers: `1.1`, `1.2`, `2`, `3`, `4`, `5` ... etc. Thats why we normalized this buffer.
 # `_rt_WPDepth`
 This is rendertarget with stored `WorldPos` and normalized `W-Buffer`, taken from `_rt_ResolvedFullFrameDepth`. `IMAGE_FORMAT_RGBA32323232F`.
 WorldPos reconstructed from `_rt_ResolvedFullFrameDepth`, using ViewProj Matrix: [shaderlib.GetProjMatrix](https://github.com/Akabenko/GShader-library/wiki/shaderlib/#matrix-shaderlibgetprojmatrix-table-viewsetup-) * [shaderlib.GetViewMatrix](https://github.com/Akabenko/GShader-library/wiki/shaderlib/#matrix-shaderlibgetviewmatrix-vector-pos-angle-ang-) (but without [EyePos](https://github.com/Akabenko/GShader-library/blob/main/lua/autorun/client/worldpos.lua#L115)).
