@@ -1,6 +1,8 @@
 # [_rt_ResolvedFullFrameDepth](https://wiki.facepunch.com/gmod/render.GetResolvedFullFrameDepth)
 This is colored `W-Buffer`. Typically, `Z-Buffer` is used. But Valve use unusual solution.<br>They output [i.vWorldPos_projPosZ.w / 4000](https://github.com/ValveSoftware/source-sdk-2013/blob/11a677c349b149b2f77184dc903e6bb17f8df69b/src/materialsystem/stdshaders/depthwrite_ps2x.fxc#L37) from [DepthWrite shader](https://wiki.facepunch.com/gmod/Shaders/DepthWrite). This will need to be taken into account when working with RayCasting or RayMarching.
 
+<img width="590" height="760" alt="image" src="https://github.com/user-attachments/assets/a203ae13-6791-4ff6-96e7-fae06e1d3bb2" />
+
 RT Layers:
 - `.R` `i.vWorldPos_projPosZ.w / 4000`
 
@@ -38,6 +40,8 @@ But this not means, that `1` is last value of depth buffer. After `1` here other
 # `_rt_WPDepth`
 This is rendertarget with stored `WorldPos` and normalized `W-Buffer`, taken from `_rt_ResolvedFullFrameDepth`. `IMAGE_FORMAT_RGBA32323232F`.
 WorldPos reconstructed from `_rt_ResolvedFullFrameDepth`, using ViewProj Matrix: [shaderlib.GetProjMatrix](https://github.com/Akabenko/GShader-library/wiki/shaderlib/#matrix-shaderlibgetprojmatrix-table-viewsetup-) * [shaderlib.GetViewMatrix](https://github.com/Akabenko/GShader-library/wiki/shaderlib/#matrix-shaderlibgetviewmatrix-vector-pos-angle-ang-) (but without [EyePos](https://github.com/Akabenko/GShader-library/blob/main/lua/autorun/client/worldpos.lua#L115)).
+
+<img width="590" height="760" alt="image" src="https://github.com/user-attachments/assets/1adc6563-0891-4ebd-91e4-5e22b9cab8b1" />
 
 RT Layers:
 - `.XYZ`: `1 / worldPos` — Packed WorldPos.
@@ -98,6 +102,9 @@ Flaws:<br>
 Reconstructed WorldNormals lost smooth of geometry. This will be an obstacle to creating shaders for you. For example, I only had to do Screen Space Reflection (SSR) for brushes because they rarely have smooth, but not for displacements or models. Otherwise, the `SSR` would have a "broken glass" effect. Therefore, I propose to derive `WorldNormals` with `Depth` from [SSAO_DepthPass()](https://github.com/ValveSoftware/source-sdk-2013/blob/11a677c349b149b2f77184dc903e6bb17f8df69b/src/game/client/viewrender.cpp#L5576), using [Multiple Render Targets (Direct3D 9)](https://learn.microsoft.com/en-us/windows/win32/direct3d9/multiple-render-targets). [#2999 request](https://github.com/Facepunch/garrysmod-requests/issues/2999).
 # `_rt_BumpFog`
 This rt store reconstructed bumps from scene, using Lumination of [_rt_FrameBuffer](https://wiki.facepunch.com/gmod/render.GetScreenEffectTexture); and fog mask. `IMAGE_FORMAT_RGBA8888`.
+
+<img width="590" height="760" alt="image" src="https://github.com/user-attachments/assets/6be680a6-f0d0-4f38-adbf-34774f05c662" />
+
 
 RT Layers:
 - `.XYZ` — Reconstructed bumps.
