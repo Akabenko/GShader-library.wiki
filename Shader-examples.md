@@ -24,6 +24,11 @@ screenspace_general
     "$vertexshader" "my_projposz_vs30"
     "$my_flags2" "130" // 130s flags2 is minimal to draw model. otherwise they will be invibisle
 
+    "<dx90"
+    {
+        $no_draw 1
+    }
+
     Proxies
 	{
 		Equals
@@ -152,6 +157,11 @@ screenspace_general
     "$basetexture" "_rt_WPDepth"
     "$texture1"    "_rt_NormalsTangents"
     "$texture2"    "_rt_MyShadowMap"
+
+    "<dx90"
+    {
+        $no_draw 1
+    }
 
     "$c1_x"        "0.005" // bias value config
 }
