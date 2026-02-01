@@ -12,7 +12,7 @@ GetRenderTargetEx( "_rt_MyShadowMap, ScrW(), ScrH(),
     IMAGE_FORMAT_R32F
 )
 ```
-
+***
 2. Create shader to write ProjPosZ (Z-Buffer). Default [DepthWrite](https://wiki.facepunch.com/gmod/Shaders/DepthWrite) shader is good for Hardware shadowmaps (writting `DEPTH0`), but it not allow to use Ortho projection ([#2968 request](https://github.com/Facepunch/garrysmod-requests/issues/2968)) with `COLOR0`, thats why he store `ProjPosW` as `COLOR0`. `ProjPosW` is a perspective distortion. Ortho projection has no perspective distortion, thats why DepthWrite will force white screen, using ortho — number `1`.
 
 `my_projposz_vs30.hlsl`:
@@ -53,7 +53,7 @@ float4 main( PS_INPUT i ) :  COLOR0
     return float4( i.projPosZ, 0, 0, 1 ); // just output vProjPosZ to rendertarget
 };
 ```
-
+***
 3. Create `my_z_buffer.vmt` material for writting `ProjPosZ`.
 
 ```c
@@ -78,7 +78,7 @@ screenspace_general
 	}
 }
 ```
-
+***
 4. Render Scene. You can make it manual, using [NikNaks](https://github.com/Nak2/NikNaks/tree/main) or using [render.RenderView](https://wiki.facepunch.com/gmod/render.RenderView).
 ```lua
 local mat_zbuffer = Material("my_z_buffer")
@@ -133,7 +133,7 @@ hook.Add("PreRender", "MyShadowMapping", function()
     render.WorldMaterialOverride()
 end)
 ```
-
+***
 5. Create shader of deferred shadowmapping.
 `myshadowmapping_ps30.hlsl`:
 ```hlsl
@@ -186,7 +186,7 @@ half4 main( PS_INPUT I ) : COLOR0
 };
 
 ```
-
+***
 6. Create `my_shadowmapping.vmt` material of deferred shadowmapping. You can use [screenspace_general](https://wiki.facepunch.com/gmod/Shaders/screenspace_general) or [screenspace_general_8tex](https://wiki.facepunch.com/gmod/Shaders/screenspace_general_8tex) for `x86-64`.
 ```c
 screenspace_general
@@ -206,7 +206,7 @@ screenspace_general
     "$c1_x"        "0.005" // bias value config
 }
 ```
-
+***
 7. Draw shader of deferred shadowmapping.
 ```lua
 local mat_shadowmapping = Material("my_shadowmapping")
