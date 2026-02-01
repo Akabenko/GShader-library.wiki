@@ -156,7 +156,7 @@ end)
 ***
 5. Create shader of deferred shadowmapping.
 <br>Download [common_octahedron_encoding.h](https://github.com/Akabenko/GShader-library/blob/main/shadersrc/common_octahedron_encoding.h)
-`myshadowmapping_ps30.hlsl`:
+<br>`myshadowmapping_ps30.hlsl`:
 ```hlsl
 #include "common_octahedron_encoding.h"
 
