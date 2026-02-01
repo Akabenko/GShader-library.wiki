@@ -243,7 +243,7 @@ hook.Add("RenderScreenspaceEffects", "MyShadowMapping", function()
     render.UpdateScreenEffectTexture()
     render.CopyRenderTargetToTexture( screentexture )
 
-    render.OverrideBlend( true, BLEND_DST_COLOR, BLEND_DST_COLOR, BLENDFUNC_ADD ) 
+    render.OverrideBlend( true, BLEND_DST_COLOR, BLEND_DST_COLOR, BLENDFUNC_ADD ) -- you can change blend mode 
     render.SetMaterial( mat_shadowmapping )
     render.DrawScreenQuad()
     render.OverrideBlend( false ) 
