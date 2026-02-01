@@ -4,7 +4,7 @@
 
 [Enums](https://github.com/Akabenko/GShader-library/wiki/Enums)
 
-RenderTargets
+[RenderTargets](https://github.com/Akabenko/GShader-library/wiki/RenderTargets)
 
 # Relevant stuff
 
