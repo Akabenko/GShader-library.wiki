@@ -6,6 +6,7 @@ RT Layers:
 
 So we need to revoke this calculation to use `_rt_ResolvedFullFrameDepth` in shaders. And normalize this:
 ```hlsl
+// your any custom shader
 float projPosW = tex2Dlod(ResolvedDepthTex, float4(uv,0,0)).r  * 4000;
 float depth = 1 / projPosW;
 // or
