@@ -59,10 +59,23 @@ This rt store packed reconstructed `WorldNormals` and packed reconstructed `Tang
 - `WorldNormals` packed using [Octahedron normal vector encoding](https://knarkowicz.wordpress.com/2014/04/16/octahedron-normal-vector-encoding/).
 - `Tangents` packed using [Diamond Encoding](https://www.jeremyong.com/graphics/2023/01/09/tangent-spaces-and-diamond-encoding/).
 
+GShader library allow to select:
+<br>method of reconstruction to user:
+- Simple (ddx, ddy)
+- 3TAP of `tex2Dlod`
+- 4TAP of `tex2Dlod`
+- [Improved](https://wickedengine.net/2019/09/improved-normal-reconstruction-from-depth/)
+- [Accurate](https://atyuwen.github.io/posts/normal-reconstruction/)
+
+`IMAGE_FORMAT`:
+- `IMAGE_FORMAT_RGB888` — `Sign` will be lost.
+- `IMAGE_FORMAT_RGBA16161616F`
+- `IMAGE_FORMAT_RGBA32323232F`
+
 RT Layers:
-- `.XY` — Encoded reconstructed `WorldNormals.xyz`
-- `.Z` — Encoded reconstructed `Tangent.xyz`
-- `.W` — Sign for Tangent
+- `.XY` — Encoded reconstructed `WorldNormals.xyz`.
+- `.Z` — Encoded reconstructed `Tangent.xyz`.
+- `.W` — Sign for Tangent: `-1` or `1`.
 
 So you need to include this files to use decoding functions:
 - [common_octahedron_encoding.h](https://github.com/Akabenko/GShader-library/blob/main/shadersrc/common_octahedron_encoding.h)
