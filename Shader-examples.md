@@ -253,7 +253,7 @@ hook.Add("RenderScreenspaceEffects", "MyShadowMapping", function()
     render.OverrideBlend( false ) 
 end)
 
-local mat_debug = CreateMaterial("showz_resolvedfullframedepth", "showz", { 
+local mat_debug = CreateMaterial("showz_shadowmap", "showz", { 
     ["$ALPHADEPTH"] = 0,
 })
 mat_debug:SetTexture("$BASETEXTURE", rt_shadowmap)
