@@ -3,9 +3,10 @@ This is colored `W-Buffer`. Typically, `Z-Buffer` is used. But Valve use unusual
 
 <details>
   <summary>_rt_ResolvedFullFrameDepth screens</summary>
+
 `IMAGE_FORMAT_RGBA8888`:
 <img width="590" height="760" alt="image" src="https://github.com/user-attachments/assets/0a05e3a5-afab-4e4c-b135-d72de64651aa" />
-`IMAGE_FORMAT_R32F`:
+<br>`IMAGE_FORMAT_R32F`:
 <img width="590" height="760" alt="image" src="https://github.com/user-attachments/assets/a203ae13-6791-4ff6-96e7-fae06e1d3bb2" />
 </details>
 
