@@ -13,4 +13,7 @@ GetRenderTargetEx( "_rt_MyShadowMap, ScrW(), ScrH(),
 )
 ```
 
-2. 
+2. Create shader to write ProjPosZ (Z-Buffer). Default [DepthWrite](https://wiki.facepunch.com/gmod/Shaders/DepthWrite) shader not allow to use Ortho projection, thats why he store ProjPosW. This is perspective distortion. Ortho projection has no perspective distortion, thats why DepthWrite will force white screen, using ortho — number `1`.
+
+
+
