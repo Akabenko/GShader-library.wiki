@@ -1,4 +1,4 @@
-# Shadowmapping
+# Shadow mapping
 Here simple direction shadowmapping from sun position without filtering, Ortho projection. All LUA code here is `CLIENT` (`lua/autorun/client/my_shadows.lua`).
 
 1. For now we can't write hardware shadowmaps ([#3067 request)](https://github.com/Facepunch/garrysmod-requests/issues/3067), so we create colored shadowmap.
