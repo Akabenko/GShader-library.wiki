@@ -78,3 +78,6 @@ float3 tangents = decode_tangent(worldNormal, normals_tangets.z);
 float3 binormals = normalize(cross(worldNormal,tangents))* flipSign;
 float3x3 TBN = float3x3(tangents, binormals, worldNormal);
 ```
+
+Flaws of this rendertarget:
+Reconstructed WorldNormals lost smooth of geometry. This will be an obstacle to creating shaders for you. For example, I only had to do Screen Space Reflection (SSR) for brushes because they rarely have smooth, but not for displacements or models. Otherwise, the `SSR` would have a "broken glass" effect.
