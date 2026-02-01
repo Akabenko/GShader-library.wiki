@@ -76,7 +76,7 @@ struct PS_INPUT
 	float2 vTexCoord                : TEXCOORD0;
 };
 
-const float3x4 ShadowMatrix         : register( c11 );
+const float3x4 ShadowMatrix         : register( c11 ); // ortho projection no have useful data in last row (LUA), column (HLSL)
 static const float far_bias = 0.98; // 0.992
 
 half4 main( PS_INPUT I ) : COLOR
