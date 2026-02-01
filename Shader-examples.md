@@ -15,6 +15,26 @@ GetRenderTargetEx( "_rt_MyShadowMap, ScrW(), ScrH(),
 
 2. Create shader to write ProjPosZ (Z-Buffer). Default [DepthWrite](https://wiki.facepunch.com/gmod/Shaders/DepthWrite) shader is good for Hardware shadowmaps (writting `DEPTH0`), but it not allow to use Ortho projection ([#2968 request](https://github.com/Facepunch/garrysmod-requests/issues/2968)) with `COLOR0`, thats why he store `ProjPosW` as `COLOR0`. `ProjPosW` is a perspective distortion. Ortho projection has no perspective distortion, thats why DepthWrite will force white screen, using ortho — number `1`.
 
+3. Create material for writting `ProjPosZ`.
+
+```c
+screenspace_general
+{
+    "$pixshader"    "my_projposz_ps30"
+    "$vertexshader" "my_projposz_vs30"
+    "$my_flags" "130" // 130s flags2 is minimal to draw model. otherwise they will be invibisle
+
+    Proxies
+	{
+		Equals
+		{
+			srcVar1			$dev_flags2
+			resultVar		$flags2
+		}
+	}
+}
+```
+
 3. Render Scene. You can make it manual, using [NikNaks](https://github.com/Nak2/NikNaks/tree/main) or using [render.RenderView](https://wiki.facepunch.com/gmod/render.RenderView).
 ```lua
 local mat_zbuffer = Material("shadowmapping_z_buffer")
@@ -116,6 +136,9 @@ half4 main( PS_INPUT I ) : COLOR
 ```c
 screenspace_general
 {
+    "$pixshader"   "myshadowmapping_ps30"
+    "$vertexshader" "pp_vs30" // default sm30 vertex shader from gshader library
+
     "$basetexture" "_rt_WPDepth"
     "$texture1"    "_rt_NormalsTangents"
     "$texture2"    "_rt_MyShadowMap"
