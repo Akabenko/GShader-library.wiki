@@ -19,7 +19,7 @@ GetRenderTargetEx( render.GetResolvedFullFrameDepth():GetName(), ScrW(), ScrH(),
     IMAGE_FORMAT_R32F
 )
 ```
-Every rendertarget can be can be overwritten. But only one time.
+Every rendertarget can be can be overwritten. But only one time. It works for Source SDK 2013 too.
 Returning `true` of [GM:NeedsDepthPass()](https://wiki.facepunch.com/gmod/GM:NeedsDepthPass) force to make double render of scene and write `W-Buffer`:
 ```lua
 hook.Add("NeedsDepthPass", "shaderlib", function() return true end)
