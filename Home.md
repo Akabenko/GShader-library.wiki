@@ -8,4 +8,4 @@
 
 # Relevant stuff
 
-### Shader examples
+### [Shader examples](https://github.com/Akabenko/GShader-library/wiki/Shader-examples)
