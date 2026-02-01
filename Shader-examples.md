@@ -19,11 +19,26 @@ GetRenderTargetEx( "_rt_MyShadowMap, ScrW(), ScrH(),
 ```lua
 local mat_zbuffer = Material("shadowmapping_z_buffer")
 
-local viewSetup = {
+local ortho_scale = shadowmap_size * 2
 
+local viewSetup = {
+    znear = 0.01;
+    zfar = 10500; -- 32768
+    ortho = {
+        left = -ortho_scale;
+        right = ortho_scale;
+        bottom = -ortho_scale;
+        top = ortho_scale;
+    };
+    origin = vector_origin;
+    angles = angle_zero;
 }
 
 hook.Add("PreRender", "MyShadowMapping", function()
+    local sun_info = util.GetSunInfo()
+    if !sun_info then return end
+    local dir = sun_info.direction
+
     render.MaterialOverride( mat_zbuffer )
     render.BrushMaterialOverride( mat_zbuffer )
     render.ModelMaterialOverride( mat_zbuffer )
