@@ -15,6 +15,45 @@ GetRenderTargetEx( "_rt_MyShadowMap, ScrW(), ScrH(),
 
 2. Create shader to write ProjPosZ (Z-Buffer). Default [DepthWrite](https://wiki.facepunch.com/gmod/Shaders/DepthWrite) shader is good for Hardware shadowmaps (writting `DEPTH0`), but it not allow to use Ortho projection ([#2968 request](https://github.com/Facepunch/garrysmod-requests/issues/2968)) with `COLOR0`, thats why he store `ProjPosW` as `COLOR0`. `ProjPosW` is a perspective distortion. Ortho projection has no perspective distortion, thats why DepthWrite will force white screen, using ortho — number `1`.
 
+`my_projposz_vs30.hlsl`:
+```hlsl
+#include "common_vs_fxc.h"
+
+struct VS_INPUT
+{
+    float4 vPos                         : POSITION;
+};
+
+struct VS_OUTPUT
+{
+    float4 vProjPos_POSITION    : POSITION;
+    float projPosZ              : TEXCOORD0;
+};
+
+VS_OUTPUT main( const VS_INPUT v )
+{
+    VS_OUTPUT o = ( VS_OUTPUT )0;
+    float3 worldPos = mul4x3( v.vPos, cModel[0] );
+    float4 vProjPos = mul( float4( worldPos, 1 ), cViewProj );
+    o.vProjPos_POSITION = vProjPos;
+    o.projPosZ = vProjPos.z; // just output vProjPosZ to pixel shader
+    return o;
+}
+```
+`my_projposz_ps30.hlsl`:
+```hlsl
+struct PS_INPUT
+{
+    float2 pPos		: VPOS;
+    float projPosZ	: TEXCOORD0;
+};
+
+float4 main( PS_INPUT i ) :  COLOR0
+{
+    return float4( i.projPosZ, 0, 0, 1 ); // just output vProjPosZ to rendertarget
+};
+```
+
 3. Create `my_z_buffer.vmt` material for writting `ProjPosZ`.
 
 ```c
@@ -96,6 +135,7 @@ end)
 ```
 
 5. Create shader of deferred shadowmapping.
+`myshadowmapping_ps30.hlsl`:
 ```hlsl
 #include "common_octahedron_encoding.h"
 
