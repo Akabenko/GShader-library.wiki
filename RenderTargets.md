@@ -59,6 +59,11 @@ This rt store packed reconstructed `WorldNormals` and packed reconstructed `Tang
 - `WorldNormals` packed using [Octahedron normal vector encoding](https://knarkowicz.wordpress.com/2014/04/16/octahedron-normal-vector-encoding/).
 - `Tangents` packed using [Diamond Encoding](https://www.jeremyong.com/graphics/2023/01/09/tangent-spaces-and-diamond-encoding/).
 
+RT Layers:
+- `.XY` — Encoded reconstructed `WorldNormals.xyz`
+- `.Z` — Encoded reconstructed `Tangent.xyz`
+- `.W` — Sign for Tangent
+
 So you need to include this files to use decoding functions:
 - [common_octahedron_encoding.h](https://github.com/Akabenko/GShader-library/blob/main/shadersrc/common_octahedron_encoding.h)
 - [common_diamond_encoding.h](https://github.com/Akabenko/GShader-library/blob/main/shadersrc/common_diamond_encoding.h)
