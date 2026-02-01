@@ -1,0 +1,27 @@
+# [_rt_ResolvedFullFrameDepth](https://wiki.facepunch.com/gmod/render.GetResolvedFullFrameDepth)
+This is colored `W-Buffer`. Typically, `Z-Buffer` is used. But Valve use unusual solution. They output [i.vWorldPos_projPosZ.w / 4000](https://github.com/ValveSoftware/source-sdk-2013/blob/11a677c349b149b2f77184dc903e6bb17f8df69b/src/materialsystem/stdshaders/depthwrite_ps2x.fxc#L37) from [DepthWrite shader](https://wiki.facepunch.com/gmod/Shaders/DepthWrite). 
+
+So we need to revoke this calculation to use `_rt_ResolvedFullFrameDepth` in shaders. And normalize this:
+```hlsl
+float depth = 1 / ( tex2Dlod(ResolvedDepthTex, float4(uv,0,0)).r  * 4000 );
+// or
+float depth = 1 / tex2Dlod(ResolvedDepthTex, float4(uv,0,0)).r / 4000; // same calculation
+```
+You will make it every time if you want to use `_rt_ResolvedFullFrameDepth` as depth buffer in shaders.
+
+By default `_rt_ResolvedFullFrameDepth` has `IMAGE_FORMAT_RGBA8888`. GShader library makes upgrade to `IMAGE_FORMAT_R32F` to avoid banding:
+```lua
+GetRenderTargetEx( render.GetResolvedFullFrameDepth():GetName(), ScrW(), ScrH(),
+    RT_SIZE_FULL_FRAME_BUFFER,
+    MATERIAL_RT_DEPTH_NONE,
+    bit.bor(4, 8, 256, 512, 32768, 65536),
+    0,
+    IMAGE_FORMAT_R32F
+)
+```
+Every rendertarget can be can be overwritten. But only one time.
+
+# `_rt_WPDepth`
+This is rendertarget with stored `WorldPos` and normalized `W-Buffer`, taken from `_rt_ResolvedFullFrameDepth`.
+
+
