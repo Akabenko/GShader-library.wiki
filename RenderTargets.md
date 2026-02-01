@@ -138,6 +138,6 @@ This rt store reconstructed bumps from scene, using Lumination of [_rt_FrameBuff
 
 RT Layers:
 - `.XYZ` — Reconstructed bumps.
-- `.W` — Fog.
+- `.W` — Inversed Fog.
 
 You can use this rendertarget to remove your shader effect from Fog. But you can calculate Fog manual for this, if you want.
