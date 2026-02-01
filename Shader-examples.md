@@ -52,7 +52,18 @@ hook.Add("PreRender", "MyShadowMapping", function()
     render.WorldMaterialOverride()
 end)
 ```
+4. Make shader of deferred shadowmapping.
 
+5. Draw shader of deferred shadowmapping.
+```lua
+local mat_shadowmapping = Material("pp/my_shadowmapping")
+local screentexture = render.GetScreenEffectTexture()
 
-
+hook.Add("RenderScreenspaceEffects", "MyShadowMapping", function()
+    render.UpdateScreenEffectTexture()
+    render.CopyRenderTargetToTexture( screentexture )
+    render.SetMaterial( mat_shadowmapping )
+    render.DrawScreenQuad()
+end)
+```
 
