@@ -23,5 +23,9 @@ Every rendertarget can be can be overwritten. But only one time.
 
 # `_rt_WPDepth`
 This is rendertarget with stored `WorldPos` and normalized `W-Buffer`, taken from `_rt_ResolvedFullFrameDepth`. `IMAGE_FORMAT_RGBA32323232F`.
+WorldPos reconstructed from `_rt_ResolvedFullFrameDepth`, using ViewProj Matrix: [shaderlib.GetProjMatrix](https://github.com/Akabenko/GShader-library/wiki/shaderlib/#matrix-shaderlibgetprojmatrix-table-viewsetup-) * [shaderlib.GetViewMatrix](https://github.com/Akabenko/GShader-library/wiki/shaderlib/#matrix-shaderlibgetviewmatrix-vector-pos-angle-ang-) (but without [EyePos](https://github.com/Akabenko/GShader-library/blob/main/lua/autorun/client/worldpos.lua#L115)).
 
-
+RT Layers:
+- `.XYZ`: `1 / worldPos` — Packed WorldPos.
+- `.W`: `1 / tex2Dlod(ResolvedDepthTex, float4(uv,0,0)).r / 4000` — Normalized `ProjPosW`.
+<br>This rt support 3D SkyBox by parsing and building meshes, using [NikNaks](https://github.com/Nak2/NikNaks/tree/main).
