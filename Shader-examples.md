@@ -278,4 +278,4 @@ Bugs:
 - No shadow stabilisation (Lua).
 - No shadows in 3d skybox.
 
-Once you've done all this, you can add shadow filtering like software PCF, VSM, EVSM, MSM and more complex algorithms like CSM, RSM, Volumetric light.
+Once you've done all this, you can add shadow filtering like software PCF, PCSS, VSM, ESM, EVSM, MSM and more complex algorithms like CSM, RSM, Volumetric light.
