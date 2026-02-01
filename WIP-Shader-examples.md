@@ -3,11 +3,13 @@ Here simple direction shadowmapping from sun position without filtering, Ortho p
 
 1. For now we can't write hardware shadowmaps ([#3067 request)](https://github.com/Facepunch/garrysmod-requests/issues/3067), so we create colored shadowmap.
 ```lua
-local shadowmap_size = 2048 -- 4096
-GetRenderTargetEx( "_rt_MyShadowMap", ScrW(), ScrH(),
+local shadowmap_size = 4096
+IMAGE_FORMAT_R32F = 27
+
+local rt_shadowmap = GetRenderTargetEx( "_rt_MyShadowMap", shadowmap_size, shadowmap_size,
     RT_SIZE_LITERAL,
     MATERIAL_RT_DEPTH_ONLY,
-    bit.bor(4, 8, 256, 512), -- clamp texture by x, y, disable lods
+    bit.bor(4, 8, 256, 512),
     0,
     IMAGE_FORMAT_R32F
 )
@@ -84,21 +86,31 @@ screenspace_general
 local mat_zbuffer = Material("my_z_buffer")
 
 local cam_dist = 10500
-local scale = 2 -- config
+local scale = 0.5 -- config
 local ortho_scale = shadowmap_size * scale
 
 local viewSetup = {
     znear = 0.01;
-    zfar = 10500; -- 32768
+    zfar = 32768; -- 32768
     ortho = {
         left = -ortho_scale;
         right = ortho_scale;
-        bottom = -ortho_scale;
-        top = ortho_scale;
+        bottom = ortho_scale;
+        top = -ortho_scale;
     };
     origin = vector_origin;
     angles = angle_zero;
+    bloomtone = false;
+    dopostprocess = false;
+    viewid = 6;
+    drawviewer = true;
+    drawviewmodel = false;
+    x = 0; y = 0;
+    w = shadowmap_size,
+    h = shadowmap_size;
 }
+
+render.SetShadowsDisabled( true ) -- disable shadowcontroller shadows
 
 hook.Add("PreRender", "MyShadowMapping", function()
     local sun_info = util.GetSunInfo()
@@ -106,27 +118,35 @@ hook.Add("PreRender", "MyShadowMapping", function()
     local L = sun_info.direction
 
     local eyepos = EyePos()
-    local sun_angle = direction:Angle()
+
+    local sun_angle = L:Angle()
     local shadows_pitch = sun_angle.pitch
     local shadows_yaw = sun_angle.yaw
     local shadows_roll = sun_angle.roll
     local LookAt = Angle(shadows_pitch,shadows_yaw,shadows_roll)
-    local LookAt_dir = LookAt:Forward()
-    viewSetup.angles = ( (eyepos - LookAt_dir ) - eyepos):Angle()
-    viewSetup.origin = eyepos - LookAt_dir * cam_dist
+    local ang = ( (eyepos - LookAt:Forward()) - eyepos):Angle()
+    local sun_dir = ang:Forward()
+    local pos = eyepos + (-sun_dir * cam_dist)
+
+    viewSetup.origin = eyepos + (-sun_dir * cam_dist)
+    viewSetup.angles = ang
+
+    local ViewProj = shaderlib.GetViewProjOrthoMatrix( viewSetup )
+    hook.Run( "PreDrawMyShadowMap", ViewProj, L )
 
     render.MaterialOverride( mat_zbuffer )
     render.BrushMaterialOverride( mat_zbuffer )
     render.ModelMaterialOverride( mat_zbuffer )
     render.WorldMaterialOverride( mat_zbuffer )
-    
-    local ViewProj = shaderlib.GetViewProjOrthoMatrix( viewSetup )
-    hook.Run( "PreDrawMyShadowMap", ViewProj, L )
 
-    render.OverrideDepthEnable( true, true ) -- fix writing depth of screenspace_general
-    render.RenderView( viewSetup )
-    render.OverrideDepthEnable( false, false )
-    
+    render.PushRenderTarget(rt_shadowmap)
+        render.Clear(0,0,0,0)
+        render.ClearDepth()
+        render.OverrideDepthEnable( true, true ) -- fix writing depth of screenspace_general
+        render.RenderView( viewSetup )
+        render.OverrideDepthEnable( false, false )
+    render.PopRenderTarget()
+
     render.MaterialOverride()
     render.BrushMaterialOverride()
     render.ModelMaterialOverride()
@@ -153,12 +173,10 @@ struct PS_INPUT
 	float2 vTexCoord                : TEXCOORD0;
 };
 
-const float3x4 ShadowMatrix         : register( c11 );
-// ortho projection no has useful data in last row (LUA), column (HLSL)
-// so we use float3x4 and not float4x4. pespective proj need float4x4
+const float4x4 ShadowMatrix         : register( c11 );
 static const float far_bias = 0.98; // 0.992
 
-half4 main( PS_INPUT I ) : COLOR0
+float4 main( PS_INPUT I ) : COLOR0
 {
     float4 uv = float4(I.vTexCoord,0,0);
 
@@ -169,23 +187,23 @@ half4 main( PS_INPUT I ) : COLOR0
 
     float3 worldPos = 1/wpdepth.xyz;
     float3 N = Decode(tex2Dlod(NormalBuffer, uv).xy);
-    half NDotL = saturate(dot(N, L)); // lighting by normals
+    float NDotL = saturate(dot(N, L)); // lighting by normals
 
-    float3 projPos = mul( float4(worldPos, 1), ShadowMatrix );
+    float4 projPos = mul( float4(worldPos, 1), ShadowMatrix );
 
     float2 shadowCoord = projPos.xy;
-    if( all( abs( shadowCoord ) <= far_bias) ) discard; // not draw shadows beyond the shadow map
-    shadowCoord = shadowCoord * 0.5 * 0.5;
-
+    if ( any( abs( shadowCoord ) >= far_bias) ) discard; // not draw shadows beyond the shadow map
+    shadowCoord.y = -shadowCoord.y;
+    shadowCoord = shadowCoord * 0.5 + 0.5;
+    
     float shadowMap = tex2Dlod( ShadowMapTex, float4(shadowCoord, 0, 0) ).x;
 
-    half shadows = projPos.z + g_bias > shadowMap ? 0 : 1;
-
+    float shadows = (projPos.z - g_bias) > shadowMap ? 0 : 1;
+    
     shadows *= NDotL;
 
-    return half4(shadows.xxx,1);
+    return float4(shadows.xxx,1);
 };
-
 ```
 ***
 6. Create `my_shadowmapping.vmt` material of deferred shadowmapping. You can use [screenspace_general](https://wiki.facepunch.com/gmod/Shaders/screenspace_general) or [screenspace_general_8tex](https://wiki.facepunch.com/gmod/Shaders/screenspace_general_8tex) for `x86-64`.
@@ -203,8 +221,6 @@ screenspace_general
     {
         $no_draw 1
     }
-
-    "$c1_x"        "0.005" // bias value config
 }
 ```
 ***
@@ -213,7 +229,7 @@ screenspace_general
 local mat_shadowmapping = Material("my_shadowmapping")
 local screentexture = render.GetScreenEffectTexture()
 
-local g_bias = 0.005
+local g_bias = 0
 mat_shadowmapping:SetFloat( "$c1_x", g_bias )
 
 hook.Add("PreDrawMyShadowMap", "MyShadowMapping", function( ViewProj, L )
@@ -227,7 +243,7 @@ hook.Add("RenderScreenspaceEffects", "MyShadowMapping", function()
     render.UpdateScreenEffectTexture()
     render.CopyRenderTargetToTexture( screentexture )
 
-    render.OverrideBlend( true, BLEND_ONE, BLEND_ONE, BLENDFUNC_ADD ) 
+    render.OverrideBlend( true, BLEND_DST_COLOR, BLEND_DST_COLOR, BLENDFUNC_ADD ) 
     render.SetMaterial( mat_shadowmapping )
     render.DrawScreenQuad()
     render.OverrideBlend( false ) 
