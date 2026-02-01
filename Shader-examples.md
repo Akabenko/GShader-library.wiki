@@ -90,7 +90,7 @@ half4 main( PS_INPUT I ) : COLOR
 
     float3 worldPos = 1/wpdepth.xyz;
     float3 N = Decode(tex2Dlod(NormalBuffer, uv).xy);
-    float NDotL = saturate(dot(N, L)); // lighting by normals
+    half NDotL = saturate(dot(N, L)); // lighting by normals
 
     float3 projPos = mul( float4(worldPos, 1), ShadowMatrix );
 
@@ -99,7 +99,7 @@ half4 main( PS_INPUT I ) : COLOR
 
     float shadowMap = tex2Dlod( ShadowMap, float4(shadowCoord, 0, 0) ).x;
 
-    float shadows = projPos.z > shadowMap;
+    half shadows = projPos.z > shadowMap;
 
     shadows *= NDotL;
 
