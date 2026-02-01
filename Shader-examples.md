@@ -108,7 +108,19 @@ half4 main( PS_INPUT I ) : COLOR
 
 ```
 
-5. Draw shader of deferred shadowmapping.
+5. Create `.vmt` material of deferred shadowmapping. You can use [screenspace_general](https://wiki.facepunch.com/gmod/Shaders/screenspace_general) or [screenspace_general_8tex](https://wiki.facepunch.com/gmod/Shaders/screenspace_general_8tex) for `x86-64`.
+```c
+screenspace_general
+{
+    "$basetexture" "_rt_WPDepth"
+    "$texture1"    "_rt_NormalsTangents"
+    "$texture2"    "_rt_MyShadowMap"
+
+    "$c1_x"        "0.005" // bias value config
+}
+```
+
+6. Draw shader of deferred shadowmapping.
 ```lua
 local mat_shadowmapping = Material("pp/my_shadowmapping")
 local screentexture = render.GetScreenEffectTexture()
