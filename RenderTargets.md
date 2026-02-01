@@ -28,4 +28,4 @@ WorldPos reconstructed from `_rt_ResolvedFullFrameDepth`, using ViewProj Matrix:
 RT Layers:
 - `.XYZ`: `1 / worldPos` — Packed WorldPos.
 - `.W`: `1 / tex2Dlod(ResolvedDepthTex, float4(uv,0,0)).r / 4000` — Normalized `ProjPosW`.
-<br>This rt support 3D SkyBox by parsing and building meshes, using [NikNaks](https://github.com/Nak2/NikNaks/tree/main).
+<br>This rt supports 3D SkyBox by parsing and building meshes, using [NikNaks](https://github.com/Nak2/NikNaks/tree/main).
