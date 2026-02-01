@@ -7,7 +7,7 @@ local shadowmap_size = 2048 -- 4096
 GetRenderTargetEx( "_rt_MyShadowMap, ScrW(), ScrH(),
     RT_SIZE_LITERAL,
     MATERIAL_RT_DEPTH_ONLY,
-    bit.bor(4, 8, 256, 512),
+    bit.bor(4, 8, 256, 512), -- clamp texture by x, y, disable lods
     0,
     IMAGE_FORMAT_R32F
 )
