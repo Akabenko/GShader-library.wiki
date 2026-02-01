@@ -38,7 +38,7 @@ local viewSetup = {
 hook.Add("PreRender", "MyShadowMapping", function()
     local sun_info = util.GetSunInfo()
     if !sun_info then return end
-    local dir = sun_info.direction
+    local L = sun_info.direction
 
     render.MaterialOverride( mat_zbuffer )
     render.BrushMaterialOverride( mat_zbuffer )
@@ -46,7 +46,7 @@ hook.Add("PreRender", "MyShadowMapping", function()
     render.WorldMaterialOverride( mat_zbuffer )
     
     local ViewProj = shaderlib.GetViewProjOrthoMatrix( viewSetup )
-    hook.Run("PreDrawMyShadowMap", ViewProj)
+    hook.Run( "PreDrawMyShadowMap", ViewProj, L )
     render.RenderView( viewSetup )
     
     render.MaterialOverride()
@@ -110,8 +110,11 @@ half4 main( PS_INPUT I ) : COLOR
 local mat_shadowmapping = Material("pp/my_shadowmapping")
 local screentexture = render.GetScreenEffectTexture()
 
-hook.Add("PreDrawMyShadowMap, "MyShadowMapping", function( ViewProj )
+hook.Add("PreDrawMyShadowMap, "MyShadowMapping", function( ViewProj, L )
     mat_shadowmapping:SetMatrix( "$viewprojmat", ViewProj )
+    mat_shadowmapping:SetFloat( "$c0_x", L.x )
+    mat_shadowmapping:SetFloat( "$c0_y", L.y )
+    mat_shadowmapping:SetFloat( "$c0_z", L.z )
 end)
 
 hook.Add("RenderScreenspaceEffects", "MyShadowMapping", function()
