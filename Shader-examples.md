@@ -14,7 +14,7 @@ GetRenderTargetEx( "_rt_MyShadowMap", ScrW(), ScrH(),
 ```
 ***
 2. Create shader to write ProjPosZ (Z-Buffer). Default [DepthWrite](https://wiki.facepunch.com/gmod/Shaders/DepthWrite) shader is good for Hardware shadowmaps (writting `DEPTH0`), but it not allow to use Ortho projection ([#2968 request](https://github.com/Facepunch/garrysmod-requests/issues/2968)) with `COLOR0`, thats why he store `ProjPosW` as `COLOR0`. `ProjPosW` is a perspective distortion. Ortho projection has no perspective distortion, thats why DepthWrite will force white screen, using ortho — number `1`.
-
+[Download](https://github.com/Akabenko/GShader-library/tree/main/shadersrc) `common_vs_fxc.h`, `common_fxc.h`, `common_pragmas.h`, `common_hlsl_cpp_consts.h`, `shader_constant_register_map.h`.
 `my_projposz_vs30.hlsl`:
 ```hlsl
 #include "common_vs_fxc.h"
