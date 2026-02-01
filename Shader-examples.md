@@ -59,7 +59,7 @@ hook.Add("PreRender", "MyShadowMapping", function()
 end)
 ```
 
-4. Make shader of deferred shadowmapping.
+4. Create shader of deferred shadowmapping.
 ```hlsl
 #include "common_octahedron_encoding.h"
 
