@@ -50,3 +50,5 @@ Sky detection. Later sky was `depth == 1`. But after normalizing, this value shi
 ```hlsl
 bool sky = depth == 0.00025;
 ```
+# `_rt_NormalsTangents`
+Store packed reconstructed `WorldNormals` and packed reconstructed `Tangents` and `sign`.
