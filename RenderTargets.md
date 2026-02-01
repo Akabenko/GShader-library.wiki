@@ -81,6 +81,14 @@ RT Layers:
 - `.Z` — Encoded reconstructed `Tangent.xyz`.
 - `.W` — Sign for Tangent: `-1` or `1`.
 
+Packed:<br>
+<img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/61017b76-9c59-4512-97de-7f2c4a022f7c" />
+Unpacked WorldNormals:<br>
+<img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/a3f197cc-0145-4a67-8157-c21a66984e2c" />
+Unpacked Tangents:<br>
+<img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/9ce0e74f-a236-4c80-8ca1-9b7e48bbe5a0" />
+
+
 So you need to include this files to use decoding functions:
 - [common_octahedron_encoding.h](https://github.com/Akabenko/GShader-library/blob/main/shadersrc/common_octahedron_encoding.h)
 - [common_diamond_encoding.h](https://github.com/Akabenko/GShader-library/blob/main/shadersrc/common_diamond_encoding.h)
