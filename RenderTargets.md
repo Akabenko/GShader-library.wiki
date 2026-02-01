@@ -83,6 +83,8 @@ So you need to include this files to use decoding functions:
 
 Sample of using `_rt_NormalsTangents`:
 ```hlsl
+#include "common_octahedron_encoding.h"
+#include "common_diamond_encoding.h"
 // your shader
 float4 normals_tangets = tex2Dlod(NormalTangentBuffer,float4(uv,0,0));
 float flipSign = normals_tangets.a;
