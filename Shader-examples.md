@@ -101,7 +101,7 @@ const float3x4 ShadowMatrix         : register( c11 );
 // so we use float3x4 and not float4x4. pespective proj need float4x4
 static const float far_bias = 0.98; // 0.992
 
-half4 main( PS_INPUT I ) : COLOR
+half4 main( PS_INPUT I ) : COLOR0
 {
     float4 uv = float4(I.vTexCoord,0,0);
 
