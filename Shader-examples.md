@@ -22,13 +22,13 @@ screenspace_general
 {
     "$pixshader"    "my_projposz_ps30"
     "$vertexshader" "my_projposz_vs30"
-    "$my_flags" "130" // 130s flags2 is minimal to draw model. otherwise they will be invibisle
+    "$my_flags2" "130" // 130s flags2 is minimal to draw model. otherwise they will be invibisle
 
     Proxies
 	{
 		Equals
 		{
-			srcVar1			$dev_flags2
+			srcVar1			$my_flags2
 			resultVar		$flags2
 		}
 	}
