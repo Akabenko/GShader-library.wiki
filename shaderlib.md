@@ -22,4 +22,5 @@ Return View matrix.
 Return Projection matrix.
 ### [Matrix](https://wiki.facepunch.com/gmod/Global.Matrix) shaderlib.GetViewProjMatrix( [table](https://wiki.facepunch.com/gmod/table) [viewSetup](https://wiki.facepunch.com/gmod/render.GetViewSetup) )
 Return View Projection matrix.
-
+### [Matrix](https://wiki.facepunch.com/gmod/Global.Matrix) shaderlib.GetProjOrthoMartix( [number](https://wiki.facepunch.com/gmod/number) left, [number](https://wiki.facepunch.com/gmod/number) right, [number](https://wiki.facepunch.com/gmod/number) bottom, [number](https://wiki.facepunch.com/gmod/number) top, [number](https://wiki.facepunch.com/gmod/number) znear, [number](https://wiki.facepunch.com/gmod/number) zfar )
+Return Ortho Projection matrix.
