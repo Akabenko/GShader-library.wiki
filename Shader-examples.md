@@ -91,7 +91,7 @@ local ortho_scale = shadowmap_size * scale
 
 local viewSetup = {
     znear = 0.01;
-    zfar = 32768; -- 32768
+    zfar = 32768;
     ortho = {
         left = -ortho_scale;
         right = ortho_scale;
