@@ -25,6 +25,11 @@ Every rendertarget can be can be overwritten. But only one time. It works for So
 ```lua
 hook.Add("NeedsDepthPass", "shaderlib", function() return true end)
 ```
+Sky detection:
+Without normalizing of resolved depth sky is a:
+```hlsl
+bool sky = depth == 1;
+```
 
 # `_rt_WPDepth`
 This is rendertarget with stored `WorldPos` and normalized `W-Buffer`, taken from `_rt_ResolvedFullFrameDepth`. `IMAGE_FORMAT_RGBA32323232F`.
