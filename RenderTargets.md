@@ -29,3 +29,10 @@ RT Layers:
 - `.XYZ`: `1 / worldPos` — Packed WorldPos.
 - `.W`: `1 / tex2Dlod(ResolvedDepthTex, float4(uv,0,0)).r / 4000` — Normalized `ProjPosW`.
 <br>This rt supports 3D SkyBox by parsing and building meshes, using [NikNaks](https://github.com/Nak2/NikNaks/tree/main).
+
+So you should to unpack `worldPos` if u want to use it:
+```hlsl
+float4 wpdepth = tex2Dlod(ResolvedDepthTex, float4(uv,0,0));
+float3 worldPos = 1 / wpdepth.xyz;
+float depth = wpdepth.a;
+```
