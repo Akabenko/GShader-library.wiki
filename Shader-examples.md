@@ -239,14 +239,34 @@ hook.Add("PreDrawMyShadowMap", "MyShadowMapping", function( ViewProj, L )
     mat_shadowmapping:SetFloat( "$c0_z", L.z )
 end)
 
+local debug_mode = false
+
 hook.Add("RenderScreenspaceEffects", "MyShadowMapping", function()
     render.UpdateScreenEffectTexture()
     render.CopyRenderTargetToTexture( screentexture )
 
-    render.OverrideBlend( true, BLEND_DST_COLOR, BLEND_DST_COLOR, BLENDFUNC_ADD ) -- you can change blend mode 
+    if !debug_mode then
+        render.OverrideBlend( true, 2, 8, BLENDFUNC_ADD ) 
+    end
     render.SetMaterial( mat_shadowmapping )
     render.DrawScreenQuad()
     render.OverrideBlend( false ) 
 end)
+
+local debug_scale = 0.2
+hook.Add("HUDPaint", "MyShadowMapping", function()
+    if !debug_mode then return end
+    render.DrawTextureToScreenRect(rt_shadowmap, 0, 0, ScrW() * debug_scale, ScrW() * debug_scale)
+end)
 ```
+
+<details>
+  <summary>Result:</summary>
+
+<img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/516f6389-9752-4d8b-abd3-036260bf6701" />
+<img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/43b55123-09bc-4744-9f31-ea932cea4af7" />
+<img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/aace93b0-1df3-429f-aa9f-e743c19df9f1" />
+<img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/973adb9f-cbc6-46f6-9a38-d58186d025ef" />
+</details>
+
 
