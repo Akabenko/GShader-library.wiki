@@ -15,7 +15,7 @@ hook.Add("RenderScreenspaceEffects", "MRT_2D_Context", function()
 end )
 ```
 HLSL example of using MRT: [wpn_out.h](https://github.com/Akabenko/GShader-library/blob/main/shadersrc/wpn_out.h#L36).
-
+***
 ### [Matrix](https://wiki.facepunch.com/gmod/Global.Matrix) shaderlib.GetViewMatrix( [Vector](https://wiki.facepunch.com/gmod/Vector) pos, [Angle](https://wiki.facepunch.com/gmod/Angle) ang )
 Return View matrix.
 ***
