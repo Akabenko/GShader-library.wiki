@@ -284,7 +284,7 @@ Bugs:
 - Halos breaks shadowmap, drawed using `render.RenderView`. [request #2388](https://github.com/Facepunch/garrysmod/pull/2388). But you can override Halo function.
 - Shadow draws on Fog. Use [_rt_BumpFog](https://github.com/Akabenko/GShader-library/wiki/RenderTargets#_rt_bumpfog) to avoid this.
 - No shadow stabilisation (Lua).
-- No shadows in 3d skybox.
+- No shadows from 3d skybox.
 - No treesway, basetexturetranfsorm support.
 
 Once you've done all this, you can add shadow filtering like software PCF, PCSS, VSM, ESM, EVSM, MSM and more complex algorithms like CSM, RSM, Volumetric light.
