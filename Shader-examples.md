@@ -1,5 +1,5 @@
 # Shadowmapping
-Here simple direction shadowmapping from sun position without filtering, Ortho projection. All LUA files here is `CLIENT`.
+Here simple direction shadowmapping from sun position without filtering, Ortho projection. All LUA files here are `CLIENT`.
 
 1. For now we can't write hardware shadowmaps ([#3067 request)](https://github.com/Facepunch/garrysmod-requests/issues/3067), so we create colored shadowmap.
 ```lua
