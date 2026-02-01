@@ -35,7 +35,7 @@ screenspace_general
 }
 ```
 
-3. Render Scene. You can make it manual, using [NikNaks](https://github.com/Nak2/NikNaks/tree/main) or using [render.RenderView](https://wiki.facepunch.com/gmod/render.RenderView).
+4. Render Scene. You can make it manual, using [NikNaks](https://github.com/Nak2/NikNaks/tree/main) or using [render.RenderView](https://wiki.facepunch.com/gmod/render.RenderView).
 ```lua
 local mat_zbuffer = Material("shadowmapping_z_buffer")
 
@@ -79,7 +79,7 @@ hook.Add("PreRender", "MyShadowMapping", function()
 end)
 ```
 
-4. Create shader of deferred shadowmapping.
+5. Create shader of deferred shadowmapping.
 ```hlsl
 #include "common_octahedron_encoding.h"
 
@@ -132,7 +132,7 @@ half4 main( PS_INPUT I ) : COLOR
 
 ```
 
-5. Create `.vmt` material of deferred shadowmapping. You can use [screenspace_general](https://wiki.facepunch.com/gmod/Shaders/screenspace_general) or [screenspace_general_8tex](https://wiki.facepunch.com/gmod/Shaders/screenspace_general_8tex) for `x86-64`.
+6. Create `.vmt` material of deferred shadowmapping. You can use [screenspace_general](https://wiki.facepunch.com/gmod/Shaders/screenspace_general) or [screenspace_general_8tex](https://wiki.facepunch.com/gmod/Shaders/screenspace_general_8tex) for `x86-64`.
 ```c
 screenspace_general
 {
@@ -147,7 +147,7 @@ screenspace_general
 }
 ```
 
-6. Draw shader of deferred shadowmapping.
+7. Draw shader of deferred shadowmapping.
 ```lua
 local mat_shadowmapping = Material("pp/my_shadowmapping")
 local screentexture = render.GetScreenEffectTexture()
