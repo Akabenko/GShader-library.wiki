@@ -15,7 +15,7 @@ GetRenderTargetEx( "_rt_MyShadowMap, ScrW(), ScrH(),
 
 2. Create shader to write ProjPosZ (Z-Buffer). Default [DepthWrite](https://wiki.facepunch.com/gmod/Shaders/DepthWrite) shader is good for Hardware shadowmaps (writting `DEPTH0`), but it not allow to use Ortho projection ([#2968 request](https://github.com/Facepunch/garrysmod-requests/issues/2968)) with `COLOR0`, thats why he store `ProjPosW` as `COLOR0`. `ProjPosW` is a perspective distortion. Ortho projection has no perspective distortion, thats why DepthWrite will force white screen, using ortho — number `1`.
 
-3. Create material for writting `ProjPosZ`.
+3. Create `my_z_buffer.vmt` material for writting `ProjPosZ`.
 
 ```c
 screenspace_general
@@ -37,7 +37,7 @@ screenspace_general
 
 4. Render Scene. You can make it manual, using [NikNaks](https://github.com/Nak2/NikNaks/tree/main) or using [render.RenderView](https://wiki.facepunch.com/gmod/render.RenderView).
 ```lua
-local mat_zbuffer = Material("shadowmapping_z_buffer")
+local mat_zbuffer = Material("my_z_buffer")
 
 local scale = 2 -- config
 local ortho_scale = shadowmap_size * scale
@@ -132,7 +132,7 @@ half4 main( PS_INPUT I ) : COLOR
 
 ```
 
-6. Create `.vmt` material of deferred shadowmapping. You can use [screenspace_general](https://wiki.facepunch.com/gmod/Shaders/screenspace_general) or [screenspace_general_8tex](https://wiki.facepunch.com/gmod/Shaders/screenspace_general_8tex) for `x86-64`.
+6. Create `my_shadowmapping.vmt` material of deferred shadowmapping. You can use [screenspace_general](https://wiki.facepunch.com/gmod/Shaders/screenspace_general) or [screenspace_general_8tex](https://wiki.facepunch.com/gmod/Shaders/screenspace_general_8tex) for `x86-64`.
 ```c
 screenspace_general
 {
@@ -149,7 +149,7 @@ screenspace_general
 
 7. Draw shader of deferred shadowmapping.
 ```lua
-local mat_shadowmapping = Material("pp/my_shadowmapping")
+local mat_shadowmapping = Material("my_shadowmapping")
 local screentexture = render.GetScreenEffectTexture()
 
 local g_bias = 0.005
