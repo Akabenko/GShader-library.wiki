@@ -19,7 +19,8 @@ GetRenderTargetEx( "_rt_MyShadowMap, ScrW(), ScrH(),
 ```lua
 local mat_zbuffer = Material("shadowmapping_z_buffer")
 
-local ortho_scale = shadowmap_size * 2
+local scale = 2 -- config
+local ortho_scale = shadowmap_size * scale
 
 local viewSetup = {
     znear = 0.01;
