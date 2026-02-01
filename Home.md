@@ -1,11 +1,11 @@
 # Globals
 
-[shaderlib](https://github.com/Akabenko/GShader-library/wiki/shaderlib)
+### [shaderlib](https://github.com/Akabenko/GShader-library/wiki/shaderlib)
 
-[Enums](https://github.com/Akabenko/GShader-library/wiki/Enums)
+### [Enums](https://github.com/Akabenko/GShader-library/wiki/Enums)
 
-[RenderTargets](https://github.com/Akabenko/GShader-library/wiki/RenderTargets)
+### [RenderTargets](https://github.com/Akabenko/GShader-library/wiki/RenderTargets)
 
 # Relevant stuff
 
-Shader examples
+### Shader examples
