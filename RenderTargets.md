@@ -3,7 +3,8 @@ This is colored `W-Buffer`. Typically, `Z-Buffer` is used. But Valve use unusual
 
 So we need to revoke this calculation to use `_rt_ResolvedFullFrameDepth` in shaders. And normalize this:
 ```hlsl
-float depth = 1 / ( tex2Dlod(ResolvedDepthTex, float4(uv,0,0)).r  * 4000 );
+float projPosW = tex2Dlod(ResolvedDepthTex, float4(uv,0,0)).r  * 4000;
+float depth = 1 / projPosW;
 // or
 float depth = 1 / tex2Dlod(ResolvedDepthTex, float4(uv,0,0)).r / 4000; // same calculation
 ```
