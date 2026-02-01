@@ -58,3 +58,18 @@ bool sky = depth == 0.00025;
 Store packed reconstructed `WorldNormals` and packed reconstructed `Tangents` and `sign`.
 - `WorldNormals` packed using [Octahedron normal vector encoding](https://knarkowicz.wordpress.com/2014/04/16/octahedron-normal-vector-encoding/).
 - `Tangents` packed using [Diamond Encoding](https://www.jeremyong.com/graphics/2023/01/09/tangent-spaces-and-diamond-encoding/).
+
+So you need to include this files to use decoding functions:
+- [common_octahedron_encoding.h](https://github.com/Akabenko/GShader-library/blob/main/shadersrc/common_octahedron_encoding.h)
+- [common_diamond_encoding.h](https://github.com/Akabenko/GShader-library/blob/main/shadersrc/common_diamond_encoding.h)
+
+Sample of `_rt_NormalsTangents`:
+```hlsl
+// your shader
+float4 normals_tangets = tex2Dlod(NormalTangentBuffer,float4(uv,0,0));
+float flipSign = normals_tangets.a;
+float3 worldNormal = Decode(normals_tangets.xy);
+float3 tangents = decode_tangent(worldNormal, normals_tangets.z);
+float3 binormals = normalize(cross(worldNormal,tangents))* flipSign;
+float3x3 TBN = float3x3(tangents, binormals, worldNormal);
+```
