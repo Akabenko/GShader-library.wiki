@@ -55,7 +55,7 @@ Sky detection. Later sky was `depth == 1`. But after normalizing, this value shi
 bool sky = depth == 0.00025;
 ```
 # `_rt_NormalsTangents`
-Store packed reconstructed `WorldNormals` and packed reconstructed `Tangents` and `sign`.
+This rt store packed reconstructed `WorldNormals` and packed reconstructed `Tangents` and `sign`.
 - `WorldNormals` packed using [Octahedron normal vector encoding](https://knarkowicz.wordpress.com/2014/04/16/octahedron-normal-vector-encoding/).
 - `Tangents` packed using [Diamond Encoding](https://www.jeremyong.com/graphics/2023/01/09/tangent-spaces-and-diamond-encoding/).
 
