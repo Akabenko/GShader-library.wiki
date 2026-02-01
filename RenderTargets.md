@@ -1,7 +1,11 @@
 # [_rt_ResolvedFullFrameDepth](https://wiki.facepunch.com/gmod/render.GetResolvedFullFrameDepth)
 This is colored `W-Buffer`. Typically, `Z-Buffer` is used. But Valve use unusual solution.<br>They output [i.vWorldPos_projPosZ.w / 4000](https://github.com/ValveSoftware/source-sdk-2013/blob/11a677c349b149b2f77184dc903e6bb17f8df69b/src/materialsystem/stdshaders/depthwrite_ps2x.fxc#L37) from [DepthWrite shader](https://wiki.facepunch.com/gmod/Shaders/DepthWrite). This will need to be taken into account when working with RayCasting or RayMarching.
 
+<details>
+  <summary>_rt_ResolvedFullFrameDepth screens</summary>
 <img width="590" height="760" alt="image" src="https://github.com/user-attachments/assets/a203ae13-6791-4ff6-96e7-fae06e1d3bb2" />
+
+</details>
 
 RT Layers:
 - `.R` `i.vWorldPos_projPosZ.w / 4000`
@@ -41,7 +45,12 @@ But this not means, that `1` is last value of depth buffer. After `1` here other
 This is rendertarget with stored `WorldPos` and normalized `W-Buffer`, taken from `_rt_ResolvedFullFrameDepth`. `IMAGE_FORMAT_RGBA32323232F`.
 WorldPos reconstructed from `_rt_ResolvedFullFrameDepth`, using ViewProj Matrix: [shaderlib.GetProjMatrix](https://github.com/Akabenko/GShader-library/wiki/shaderlib/#matrix-shaderlibgetprojmatrix-table-viewsetup-) * [shaderlib.GetViewMatrix](https://github.com/Akabenko/GShader-library/wiki/shaderlib/#matrix-shaderlibgetviewmatrix-vector-pos-angle-ang-) (but without [EyePos](https://github.com/Akabenko/GShader-library/blob/main/lua/autorun/client/worldpos.lua#L115)).
 
+<details>
+  <summary>_rt_WPDepth screens</summary>
+
 <img width="590" height="760" alt="image" src="https://github.com/user-attachments/assets/1adc6563-0891-4ebd-91e4-5e22b9cab8b1" />
+</details>
+
 
 RT Layers:
 - `.XYZ`: `1 / worldPos` — Packed WorldPos.
@@ -81,12 +90,17 @@ RT Layers:
 - `.Z` — Encoded reconstructed `Tangent.xyz`.
 - `.W` — Sign for Tangent: `-1` or `1`.
 
+<details>
+  <summary>_rt_NormalsTangents screens</summary>
+
 Packed:<br>
 <img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/61017b76-9c59-4512-97de-7f2c4a022f7c" />
 Unpacked WorldNormals:<br>
 <img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/a3f197cc-0145-4a67-8157-c21a66984e2c" />
 Unpacked Tangents:<br>
 <img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/9ce0e74f-a236-4c80-8ca1-9b7e48bbe5a0" />
+</details>
+
 
 
 So you need to include this files to use decoding functions:
@@ -111,7 +125,12 @@ Reconstructed WorldNormals lost smooth of geometry. This will be an obstacle to 
 # `_rt_BumpFog`
 This rt store reconstructed bumps from scene, using Lumination of [_rt_FrameBuffer](https://wiki.facepunch.com/gmod/render.GetScreenEffectTexture); and fog mask. `IMAGE_FORMAT_RGBA8888`.
 
+<details>
+  <summary>_rt_BumpFog screens</summary>
+
 <img width="590" height="760" alt="image" src="https://github.com/user-attachments/assets/6be680a6-f0d0-4f38-adbf-34774f05c662" />
+</details>
+
 
 
 RT Layers:
