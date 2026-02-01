@@ -110,6 +110,9 @@ half4 main( PS_INPUT I ) : COLOR
 local mat_shadowmapping = Material("pp/my_shadowmapping")
 local screentexture = render.GetScreenEffectTexture()
 
+local g_bias = 0.005
+mat_shadowmapping:SetFloat( "$c1_x", g_bias )
+
 hook.Add("PreDrawMyShadowMap, "MyShadowMapping", function( ViewProj, L )
     mat_shadowmapping:SetMatrix( "$viewprojmat", ViewProj )
     mat_shadowmapping:SetFloat( "$c0_x", L.x )
