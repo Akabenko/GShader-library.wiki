@@ -108,7 +108,6 @@ half4 main( PS_INPUT I ) : COLOR
     float4 wpdepth = tex2Dlod(WorldPosBuffer, uv);
     float depth = wpdepth.a;
 
-    [BRANCH]
     if ( depth == 0.00025) discard; // avoid drawing shadows on sky
 
     float3 worldPos = 1/wpdepth.xyz;
