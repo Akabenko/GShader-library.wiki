@@ -24,15 +24,15 @@ local viewSetup = {
 }
 
 hook.Add("PreRender", "MyShadowMapping", function()
-    render.BrushMaterialOverride( mat_zbuffer )
     render.MaterialOverride( mat_zbuffer )
+    render.BrushMaterialOverride( mat_zbuffer )
     render.ModelMaterialOverride( mat_zbuffer )
     render.WorldMaterialOverride( mat_zbuffer )
     
     render.RenderView( viewSetup )
     
-    render.BrushMaterialOverride()
     render.MaterialOverride()
+    render.BrushMaterialOverride()
     render.ModelMaterialOverride()
     render.WorldMaterialOverride()
 end)
