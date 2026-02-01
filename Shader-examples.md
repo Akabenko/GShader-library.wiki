@@ -47,7 +47,10 @@ hook.Add("PreRender", "MyShadowMapping", function()
     
     local ViewProj = shaderlib.GetViewProjOrthoMatrix( viewSetup )
     hook.Run( "PreDrawMyShadowMap", ViewProj, L )
+
+    render.OverrideDepthEnable( true, true ) -- fix writing depth of screenspace_general
     render.RenderView( viewSetup )
+    render.OverrideDepthEnable( false, false )
     
     render.MaterialOverride()
     render.BrushMaterialOverride()
