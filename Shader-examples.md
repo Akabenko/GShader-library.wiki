@@ -253,11 +253,19 @@ hook.Add("RenderScreenspaceEffects", "MyShadowMapping", function()
     render.OverrideBlend( false ) 
 end)
 
+local mat_debug = CreateMaterial("showz_resolvedfullframedepth", "showz", { 
+    ["$ALPHADEPTH"] = 0,
+})
+mat_debug:SetTexture("$BASETEXTURE", rt_shadowmap)
+RunConsoleCommand("r_showz_power", 1)
+
 local debug_scale = 0.2
 hook.Add("HUDPaint", "MyShadowMapping", function()
     if !debug_mode then return end
-    render.DrawTextureToScreenRect(rt_shadowmap, 0, 0, ScrW() * debug_scale, ScrW() * debug_scale)
+    render.SetMaterial(mat_debug)
+    render.DrawScreenQuadEx(0, 0, ScrW() * debug_scale, ScrW() * debug_scale)
 end)
+
 ```
 
 <details>
