@@ -45,7 +45,7 @@ Image formats from CS:GO.
 | IMAGE_FORMAT_R16F | 38 | Potentially works. Not avable for `POSIX`. |
 | IMAGE_FORMAT_D16 | 39 | Hardware 16 bit Depth texture format for shadow depth mapping. Texture used depth format can only be seen using [RenderDoc graphics debugger](https://renderdoc.org/). |
 | IMAGE_FORMAT_D15S1 | 40 | Legact format. |
-| IMAGE_FORMAT_D32 | 41 | `D3DFMT_D32` is invalid DX9 format. Potential analogue: `D3DFMT_D32F_LOCKABLE`. Great choice for hadrware shadow maps and CSM with Hardware PCF filtering. **But it not works.** So you can use `IMAGE_FORMAT_D24X8_SHADOW`. Not avable for `POSIX`. |
+| IMAGE_FORMAT_D32 | 41 | `D3DFMT_D32` is invalid DX9 format. Legact format. Potential analogue: `D3DFMT_D32F_LOCKABLE`. Great choice for hadrware shadow maps and CSM with Hardware PCF filtering. **But it not works.** So you can use `IMAGE_FORMAT_D24X8_SHADOW`. Not avable for `POSIX`. |
 | IMAGE_FORMAT_D24S8 | 42 |  |
 | IMAGE_FORMAT_LINEAR_D24S8 | 43 |  |
 | IMAGE_FORMAT_D24X8 | 44 |  |
