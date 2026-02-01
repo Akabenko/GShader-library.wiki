@@ -99,7 +99,7 @@ half4 main( PS_INPUT I ) : COLOR
 
     float shadowMap = tex2Dlod( ShadowMap, float4(shadowCoord, 0, 0) ).x;
 
-    half shadows = projPos.z > shadowMap;
+    half shadows = projPos.z + g_bias > shadowMap;
 
     shadows *= NDotL;
 
