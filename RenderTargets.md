@@ -46,3 +46,7 @@ float4 wpdepth = tex2Dlod(ResolvedDepthTex, float4(uv,0,0));
 float3 worldPos = 1 / wpdepth.xyz;
 float depth = wpdepth.a;
 ```
+Sky detection. Later sky was `depth == 1`. But after normalizing, this value shifted: `1 / 1 / 4000 = 0.00025`. So:
+```hlsl
+bool sky = depth == 0.00025;
+```
