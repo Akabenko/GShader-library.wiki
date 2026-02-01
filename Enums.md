@@ -34,23 +34,23 @@ Or on any DirectX or operating systems — Windows or Linux:
 Image formats from CS:GO.
 | Image format | Value | Description |
 |---|:---:|---|
-| IMAGE_FORMAT_RG1616F | 30 | `IMAGE_FORMAT_RG1616F` and `IMAGE_FORMAT_RG3232F` would be a great format for Variance Shadow Maps (VSM shadow filtering), as well as for Dual paraboloid point lights. **But it doesn't work.** Not avable for `POSIX`. <br>VSM layers:<br>`.R` - Depth<br>`.G` - Depth^2 |
-| IMAGE_FORMAT_RG3232F | 31 | Not avable for `POSIX`. |
+| IMAGE_FORMAT_RG1616F | 30 | Potentially works. `IMAGE_FORMAT_RG1616F` and `IMAGE_FORMAT_RG3232F` would be a great format for Variance Shadow Maps (VSM shadow filtering), as well as for Dual paraboloid point lights. Not avable for `POSIX`. <br>VSM layers:<br>`.R` - Depth<br>`.G` - Depth^2 |
+| IMAGE_FORMAT_RG3232F | 31 | Not avable for `POSIX`. Potentially works: [#6716](https://github.com/Facepunch/garrysmod-issues/issues/6716). |
 | IMAGE_FORMAT_RGBX8888 | 32 | **.vtf** format. Not avable for `POSIX`. |
 | IMAGE_FORMAT_NV_NULL | 33 | Dummy format which takes no video memory. Used as dummy colored `pTexture` for writing `pDepthTexture`, using [C++ function from Source SDK 2013](https://github.com/ValveSoftware/source-sdk-2013/blob/7191ecc418e28974de8be3a863eebb16b974a7ef/src/public/materialsystem/imaterialsystem.h#L1461):<br>`virtual void PushRenderTargetAndViewport( ITexture *pTexture, ITexture *pDepthTexture, int nViewX, int nViewY, int nViewW, int nViewH ) = 0;`<br> It will break writing of `COLOR1-COLOR3`. If you need dummy format for writing Multiple Render Targets, use `IMAGE_FORMAT_I8` or `IMAGE_FORMAT_A8` as most cheapest. |
 | IMAGE_FORMAT_ATI1N | 34 | Two-surface ATI1N **.vtf** format. |
 | IMAGE_FORMAT_ATI2N | 35 | One-surface ATI2N / DXN format. **.vtf** texture format for bump texture. Third layer should be calculated from `.xy`, but `.z` layer is always white. So you can use it in custom shaders and calculate `.z` manual, using `HLSL`. This format used 3Dc block-based compression technique: [ATI Radeon X800 3Dc™ White Paper](https://web.archive.org/web/20051030091037/http://www.ati.com/products/radeonx800/3DcWhitePaper.pdf). |
-| IMAGE_FORMAT_RGBA1010102 | 36 | 10 bit-per component render targets. Not avable for `POSIX`. |
-| IMAGE_FORMAT_BGRA1010102 | 37 | Not avable for `POSIX`. |
-| IMAGE_FORMAT_R16F | 38 | Not avable for `POSIX`. |
+| IMAGE_FORMAT_RGBA1010102 | 36 | 10 bit-per component render targets. Potentially works. Not avable for `POSIX`. |
+| IMAGE_FORMAT_BGRA1010102 | 37 | Potentially works. Not avable for `POSIX`. |
+| IMAGE_FORMAT_R16F | 38 | Potentially works. Not avable for `POSIX`. |
 | IMAGE_FORMAT_D16 | 39 | Hardware 16 bit Depth texture format for shadow depth mapping. Texture used depth format can only be seen using [RenderDoc graphics debugger](https://renderdoc.org/). |
-| IMAGE_FORMAT_D15S1 | 40 |  |
-| IMAGE_FORMAT_D32 | 41 | Great choice for hadrware shadow maps and CSM with Hardware PCF filtering. **But it not works.** So you can use `IMAGE_FORMAT_D24X8_SHADOW`. Not avable for `POSIX`. |
+| IMAGE_FORMAT_D15S1 | 40 | Legact format. |
+| IMAGE_FORMAT_D32 | 41 | `D3DFMT_D32` is invalid DX9 format. Potential analogue: `D3DFMT_D32F_LOCKABLE`. Great choice for hadrware shadow maps and CSM with Hardware PCF filtering. **But it not works.** So you can use `IMAGE_FORMAT_D24X8_SHADOW`. Not avable for `POSIX`. |
 | IMAGE_FORMAT_D24S8 | 42 |  |
 | IMAGE_FORMAT_LINEAR_D24S8 | 43 |  |
 | IMAGE_FORMAT_D24X8 | 44 |  |
-| IMAGE_FORMAT_D24X4S4 | 45 |  |
-| IMAGE_FORMAT_D24FS8 | 46 | `X360` format for shadowmaps. Should be visible as a colored rendertarget and used as a shadowmap. See [Advanced DX9 Capabilities for ATI Radeon Cards](https://swiborg.com/download/dev/pdf/(amd)-advanced-dx9-capabilities-for-ati-radeon-cards.pdf), chapter: *Depth Texture Formats: DF16 and DF24*.  |
+| IMAGE_FORMAT_D24X4S4 | 45 | Legact format. |
+| IMAGE_FORMAT_D24FS8 | 46 | Legact format. `X360` format for shadowmaps. Should be visible as a colored rendertarget and used as a shadowmap. See [Advanced DX9 Capabilities for ATI Radeon Cards](https://swiborg.com/download/dev/pdf/(amd)-advanced-dx9-capabilities-for-ati-radeon-cards.pdf), chapter: *Depth Texture Formats: DF16 and DF24*.  |
 | IMAGE_FORMAT_D16_SHADOW | 47 | Hardware depth format, used by ProjectTextures. Same as `IMAGE_FORMAT_D16`. |
 | IMAGE_FORMAT_D24X8_SHADOW | 48 | 24 bit depth, 8 bit stencil. For example you can upgrade ProjectTexture shadowmap from `IMAGE_FORMAT_D24X8_SHADOW` to `IMAGE_FORMAT_D24X8_SHADOW`.<br>`-tools` command line param force this format for shadowmaps. |
 | IMAGE_FORMAT_LINEAR_BGRX888 | 49 | Supporting these specific formats as non-tiled for procedural cpu access. |
@@ -77,12 +77,12 @@ Image formats from CS:GO.
 Image formats from TF2 for `main` and `dev` Branches.
 | Image format | Value | Description |
 |---|:---:|---|
-| IMAGE_FORMAT_NV_DST16 | 30 | Hardware 16 bit Depth texture format for shadow depth mapping. Used in [ProjectedTexture](https://wiki.facepunch.com/gmod/Global.ProjectedTexture). |
-| IMAGE_FORMAT_NV_DST24 | 31 |  |
+| IMAGE_FORMAT_NV_DST16 | 30 | Same as `IMAGE_FORMAT_D16` or `IMAGE_FORMAT_D16_SHADOW`. Hardware 16 bit Depth texture format for shadow depth mapping. Used in [ProjectedTexture](https://wiki.facepunch.com/gmod/Global.ProjectedTexture). |
+| IMAGE_FORMAT_NV_DST24 | 31 | Same as `IMAGE_FORMAT_D24X8_SHADOW`. |
 | IMAGE_FORMAT_NV_INTZ | 32 | Same as `IMAGE_FORMAT_INTZ`. |
-| IMAGE_FORMAT_NV_RAWZ | 33 |  |
-| IMAGE_FORMAT_ATI_DST16 | 34 |  |
-| IMAGE_FORMAT_ATI_DST24 | 35 |  |
+| IMAGE_FORMAT_NV_RAWZ | 33 | Legact format. |
+| IMAGE_FORMAT_ATI_DST16 | 34 | Legact format. |
+| IMAGE_FORMAT_ATI_DST24 | 35 | Legact format. |
 | IMAGE_FORMAT_NV_NULL | 36 |  |
 | IMAGE_FORMAT_ATI1N | 37 |  |
 | IMAGE_FORMAT_ATI2N | 38 |  |
