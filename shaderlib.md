@@ -18,13 +18,18 @@ HLSL example of using MRT: [wpn_out.h](https://github.com/Akabenko/GShader-libra
 
 ### [Matrix](https://wiki.facepunch.com/gmod/Global.Matrix) shaderlib.GetViewMatrix( [Vector](https://wiki.facepunch.com/gmod/Vector) pos, [Angle](https://wiki.facepunch.com/gmod/Angle) ang )
 Return View matrix.
+***
 ### [Matrix](https://wiki.facepunch.com/gmod/Global.Matrix) shaderlib.GetProjMatrix( [table](https://wiki.facepunch.com/gmod/table) [viewSetup](https://wiki.facepunch.com/gmod/render.GetViewSetup) )
 Return Projection matrix.
+***
 ### [Matrix](https://wiki.facepunch.com/gmod/Global.Matrix) shaderlib.GetViewProjMatrix( [table](https://wiki.facepunch.com/gmod/table) [viewSetup](https://wiki.facepunch.com/gmod/render.GetViewSetup) )
 Return View Projection matrix.
+***
 ### [Matrix](https://wiki.facepunch.com/gmod/Global.Matrix) shaderlib.GetProjOrthoMartix( [number](https://wiki.facepunch.com/gmod/number) left, [number](https://wiki.facepunch.com/gmod/number) right, [number](https://wiki.facepunch.com/gmod/number) bottom, [number](https://wiki.facepunch.com/gmod/number) top, [number](https://wiki.facepunch.com/gmod/number) znear, [number](https://wiki.facepunch.com/gmod/number) zfar )
 Return Ortho Projection matrix.
+***
 ### [Matrix](https://wiki.facepunch.com/gmod/Global.Matrix) shaderlib.GetViewProjOrthoMatrix( [table](https://wiki.facepunch.com/gmod/table) [viewSetup](https://wiki.facepunch.com/gmod/render.GetViewSetup) )
 Return Otho View Projection matrix.
+***
 ### `Vector4` shaderlib.GetViewProjZ( [table](https://wiki.facepunch.com/gmod/table) [viewSetup](https://wiki.facepunch.com/gmod/render.GetViewSetup) )
 Return `Vector4` as table with keys: `x`, `y`, `z`, `w`.
