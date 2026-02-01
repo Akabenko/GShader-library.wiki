@@ -123,8 +123,11 @@ end)
 hook.Add("RenderScreenspaceEffects", "MyShadowMapping", function()
     render.UpdateScreenEffectTexture()
     render.CopyRenderTargetToTexture( screentexture )
+
+    render.OverrideBlend( true, BLEND_ONE, BLEND_ONE, BLENDFUNC_ADD ) 
     render.SetMaterial( mat_shadowmapping )
     render.DrawScreenQuad()
+    render.OverrideBlend( false ) 
 end)
 ```
 
