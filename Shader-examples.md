@@ -140,7 +140,7 @@ hook.Add("PreRender", "MyShadowMapping", function()
     render.WorldMaterialOverride( mat_zbuffer )
 
     render.PushRenderTarget(rt_shadowmap)
-        render.Clear(0,0,0,0)
+        render.Clear(255,0,0,0)
         render.ClearDepth()
         render.OverrideDepthEnable( true, true ) -- fix writing depth of screenspace_general
         render.RenderView( viewSetup )
