@@ -81,7 +81,7 @@ So you need to include this files to use decoding functions:
 - [common_octahedron_encoding.h](https://github.com/Akabenko/GShader-library/blob/main/shadersrc/common_octahedron_encoding.h)
 - [common_diamond_encoding.h](https://github.com/Akabenko/GShader-library/blob/main/shadersrc/common_diamond_encoding.h)
 
-Sample of `_rt_NormalsTangents`:
+Sample of using `_rt_NormalsTangents`:
 ```hlsl
 // your shader
 float4 normals_tangets = tex2Dlod(NormalTangentBuffer,float4(uv,0,0));
