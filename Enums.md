@@ -81,8 +81,8 @@ Image formats from TF2 for `main` and `dev` Branches.
 | IMAGE_FORMAT_NV_DST24 | 31 | Same as `IMAGE_FORMAT_D24X8_SHADOW`. |
 | IMAGE_FORMAT_NV_INTZ | 32 | Same as `IMAGE_FORMAT_INTZ`. |
 | IMAGE_FORMAT_NV_RAWZ | 33 | Legact format. |
-| IMAGE_FORMAT_ATI_DST16 | 34 | Legact format. `DF16`. |
-| IMAGE_FORMAT_ATI_DST24 | 35 | Legact format. `DF24`, `Fetch 4`. |
+| IMAGE_FORMAT_ATI_DST16 | 34 | Legact format. `DF16`. ATI/AMD format. |
+| IMAGE_FORMAT_ATI_DST24 | 35 | Legact format. `DF24`, `Fetch 4`. ATI/AMD format. |
 | IMAGE_FORMAT_NV_NULL | 36 |  |
 | IMAGE_FORMAT_ATI1N | 37 |  |
 | IMAGE_FORMAT_ATI2N | 38 |  |
