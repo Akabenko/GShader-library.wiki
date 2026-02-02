@@ -17,7 +17,7 @@ Or on any DirectX or operating systems — Windows or Linux:
 | IMAGE_FORMAT_DXT1 | 13 | **.vtf** format. |
 | IMAGE_FORMAT_DXT3 | 14 | **.vtf** format. |
 | IMAGE_FORMAT_DXT5 | 15 | **.vtf** format. |
-| IMAGE_FORMAT_BGRX8888 | 16 |  |
+| IMAGE_FORMAT_BGRX8888 | 16 | `X` means empty any `8` bit free layer. |
 | IMAGE_FORMAT_BGR565 | 17 |  |
 | IMAGE_FORMAT_BGRX5551 | 18 |  |
 | IMAGE_FORMAT_BGRA4444 | 19 |  |
