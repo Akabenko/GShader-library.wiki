@@ -80,7 +80,7 @@ Image formats from TF2 for `main` and `dev` Branches.
 | IMAGE_FORMAT_NV_DST16 | 30 | Same as `IMAGE_FORMAT_D16` or `IMAGE_FORMAT_D16_SHADOW`. Hardware 16 bit Depth texture format for shadow depth mapping. Used in [ProjectedTexture](https://wiki.facepunch.com/gmod/Global.ProjectedTexture). |
 | IMAGE_FORMAT_NV_DST24 | 31 | Same as `IMAGE_FORMAT_D24X8_SHADOW`. |
 | IMAGE_FORMAT_NV_INTZ | 32 | Same as `IMAGE_FORMAT_INTZ`. |
-| IMAGE_FORMAT_NV_RAWZ | 33 | Legact format. |
+| IMAGE_FORMAT_NV_RAWZ | 33 | Legact format. Only GeForce 6 and 7. |
 | IMAGE_FORMAT_ATI_DST16 | 34 | `DF16`. ATI/AMD format (also works for Intel UHD). |
 | IMAGE_FORMAT_ATI_DST24 | 35 | `DF24`, `Fetch 4`. ATI/AMD format (also works for Intel UHD). |
 | IMAGE_FORMAT_NV_NULL | 36 |  |
