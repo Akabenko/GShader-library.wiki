@@ -10,7 +10,7 @@ Or on any DirectX or operating systems — Windows or Linux:
 |---|:---:|---|
 | IMAGE_FORMAT_I8 | 5 | Grey scaled image format. Useful for first pass of SSAO shader (without filtering by packed depth as weights). **Doesn't work correctly on Linux and Proton.** |
 | IMAGE_FORMAT_IA88 | 6 | Grey scaled image format with 8 bit alpha. **Doesn't work correctly on Linux and Proton.** |
-| IMAGE_FORMAT_P8 | 7 | Paletted format (written using CPU). Perhaps the texture can be manually assembled bytes,<br>Vtf Editor does **not support** saving in P8 format. Not avable for `POSIX`. |
+| IMAGE_FORMAT_P8 | 7 | Legacy format. Paletted format (written using CPU). Perhaps the texture can be manually assembled bytes,<br>Vtf Editor does **not support** saving in P8 format. Not avable for `POSIX`. |
 | IMAGE_FORMAT_A8 | 8 | 8 bit alpha format. |
 | IMAGE_FORMAT_BGR888_BLUESCREEEN | 9 | **.vtf** format. |
 | IMAGE_FORMAT_BGR888_BLUESCREEEN | 10 | **.vtf** format. |
@@ -26,26 +26,26 @@ Or on any DirectX or operating systems — Windows or Linux:
 | IMAGE_FORMAT_UV88 | 22 | DuDv map. **.vtf** format. |
 | IMAGE_FORMAT_UVWQ8888 | 23 | **.vtf** format. |
 | IMAGE_FORMAT_UVLX8888 | 26 | **.vtf** format. |
-| IMAGE_FORMAT_R32F | 27 | Single-channel 32-bit floating point. Good choise for colored depth buffer: [render.GetResolvedFullFrameDepth](https://wiki.facepunch.com/gmod/render.GetResolvedFullFrameDepth). |
+| IMAGE_FORMAT_R32F | 27 | Single-channel 32-bit floating point. Good choise for colored depth buffer: [render.GetResolvedFullFrameDepth](https://wiki.facepunch.com/gmod/render.GetResolvedFullFrameDepth). Useful for vertex textures. |
 | IMAGE_FORMAT_RGB323232F | 28 | D3D9 does **not have** this format. |
-| IMAGE_FORMAT_RGBA32323232F | 29 | Useful for storing WorldPos, also for Moment Shadow Mapping, Exponential Variance Shadow Mapping (EVSM4). |
+| IMAGE_FORMAT_RGBA32323232F | 29 | Useful for vertex textures, storing WorldPos, also for Moment Shadow Mapping, Exponential Variance Shadow Mapping (EVSM4). |
 
 ### `x86-64` Image formats
 Image formats from CS:GO.
 | Image format | Value | Description |
 |---|:---:|---|
-| IMAGE_FORMAT_RG1616F | 30 | Potentially works. `IMAGE_FORMAT_RG1616F` and `IMAGE_FORMAT_RG3232F` would be a great format for Variance Shadow Maps (VSM shadow filtering), as well as for Dual paraboloid point lights. Not avable for `POSIX`. <br>VSM layers:<br>`.R` - Depth<br>`.G` - Depth^2 |
-| IMAGE_FORMAT_RG3232F | 31 | Not avable for `POSIX`. Potentially works: [#6716](https://github.com/Facepunch/garrysmod-issues/issues/6716). |
+| IMAGE_FORMAT_RG1616F | 30 | Potentially works. Useful for vertex textures. `IMAGE_FORMAT_RG1616F` and `IMAGE_FORMAT_RG3232F` would be a great format for Variance Shadow Maps (VSM shadow filtering), as well as for Dual paraboloid point lights. Not avable for `POSIX`. <br>VSM layers:<br>`.R` - Depth<br>`.G` - Depth^2 |
+| IMAGE_FORMAT_RG3232F | 31 | Not avable for `POSIX`. Useful for vertex textures. Potentially works: [#6716](https://github.com/Facepunch/garrysmod-issues/issues/6716). |
 | IMAGE_FORMAT_RGBX8888 | 32 | **.vtf** format. Not avable for `POSIX`. |
 | IMAGE_FORMAT_NV_NULL | 33 | Dummy format which takes no video memory. Used as dummy colored `pTexture` for writing `pDepthTexture`, using [C++ function from Source SDK 2013](https://github.com/ValveSoftware/source-sdk-2013/blob/7191ecc418e28974de8be3a863eebb16b974a7ef/src/public/materialsystem/imaterialsystem.h#L1461):<br>`virtual void PushRenderTargetAndViewport( ITexture *pTexture, ITexture *pDepthTexture, int nViewX, int nViewY, int nViewW, int nViewH ) = 0;`<br> It will break writing of `COLOR1-COLOR3`. If you need dummy format for writing Multiple Render Targets, use `IMAGE_FORMAT_I8` or `IMAGE_FORMAT_A8` as most cheapest. |
 | IMAGE_FORMAT_ATI1N | 34 | Two-surface ATI1N **.vtf** format. |
 | IMAGE_FORMAT_ATI2N | 35 | One-surface ATI2N / DXN format. **.vtf** texture format for bump texture. Third layer should be calculated from `.xy`, but `.z` layer is always white. So you can use it in custom shaders and calculate `.z` manual, using `HLSL`. This format used 3Dc block-based compression technique: [ATI Radeon X800 3Dc™ White Paper](https://web.archive.org/web/20051030091037/http://www.ati.com/products/radeonx800/3DcWhitePaper.pdf). |
 | IMAGE_FORMAT_RGBA1010102 | 36 | 10 bit-per component render targets. Potentially works. Not avable for `POSIX`. |
 | IMAGE_FORMAT_BGRA1010102 | 37 | Potentially works. Not avable for `POSIX`. |
-| IMAGE_FORMAT_R16F | 38 | Potentially works. Not avable for `POSIX`. |
+| IMAGE_FORMAT_R16F | 38 | Potentially works. Useful for vertex textures. Not avable for `POSIX`. |
 | IMAGE_FORMAT_D16 | 39 | Hardware 16 bit Depth texture format for shadow depth mapping. Texture used depth format can only be seen using [RenderDoc graphics debugger](https://renderdoc.org/). |
 | IMAGE_FORMAT_D15S1 | 40 | Legact format. |
-| IMAGE_FORMAT_D32 | 41 | `D3DFMT_D32` is invalid DX9 format. Legact format. Potential analogue: `D3DFMT_D32F_LOCKABLE`. Great choice for hadrware shadow maps and CSM with Hardware PCF filtering. **But it not works.** So you can use `IMAGE_FORMAT_D24X8_SHADOW`. Not avable for `POSIX`. |
+| IMAGE_FORMAT_D32 | 41 | Legact format. `D3DFMT_D32` is invalid DX9 format. Legact format. Potential analogue: `D3DFMT_D32F_LOCKABLE`. Great choice for hadrware shadow maps and CSM with Hardware PCF filtering. **But it not works.** So you can use `IMAGE_FORMAT_D24X8_SHADOW`. Not avable for `POSIX`. |
 | IMAGE_FORMAT_D24S8 | 42 |  |
 | IMAGE_FORMAT_LINEAR_D24S8 | 43 |  |
 | IMAGE_FORMAT_D24X8 | 44 |  |
@@ -81,8 +81,8 @@ Image formats from TF2 for `main` and `dev` Branches.
 | IMAGE_FORMAT_NV_DST24 | 31 | Same as `IMAGE_FORMAT_D24X8_SHADOW`. |
 | IMAGE_FORMAT_NV_INTZ | 32 | Same as `IMAGE_FORMAT_INTZ`. |
 | IMAGE_FORMAT_NV_RAWZ | 33 | Legact format. |
-| IMAGE_FORMAT_ATI_DST16 | 34 | Legact format. `DF16`. ATI/AMD format (also works for Intel UHD). |
-| IMAGE_FORMAT_ATI_DST24 | 35 | Legact format. `DF24`, `Fetch 4`. ATI/AMD format (also works for Intel UHD). |
+| IMAGE_FORMAT_ATI_DST16 | 34 | `DF16`. ATI/AMD format (also works for Intel UHD). |
+| IMAGE_FORMAT_ATI_DST24 | 35 | `DF24`, `Fetch 4`. ATI/AMD format (also works for Intel UHD). |
 | IMAGE_FORMAT_NV_NULL | 36 |  |
 | IMAGE_FORMAT_ATI1N | 37 |  |
 | IMAGE_FORMAT_ATI2N | 38 |  |
