@@ -46,9 +46,9 @@ Image formats from CS:GO.
 | IMAGE_FORMAT_D16 | 39 | Hardware 16 bit Depth texture format for shadow depth mapping. Texture used depth format can only be seen using [RenderDoc graphics debugger](https://renderdoc.org/). |
 | IMAGE_FORMAT_D15S1 | 40 | Legact format. |
 | IMAGE_FORMAT_D32 | 41 | Legact format. `D3DFMT_D32` is invalid DX9 format. Legact format. Potential analogue: `D3DFMT_D32F_LOCKABLE`. Great choice for hadrware shadow maps and CSM with Hardware PCF filtering. **But it not works.** So you can use `IMAGE_FORMAT_D24X8_SHADOW`. Not avable for `POSIX`. |
-| IMAGE_FORMAT_D24S8 | 42 |  |
+| IMAGE_FORMAT_D24S8 | 42 | Potentially works. |
 | IMAGE_FORMAT_LINEAR_D24S8 | 43 |  |
-| IMAGE_FORMAT_D24X8 | 44 |  |
+| IMAGE_FORMAT_D24X8 | 44 | Potentially works. |
 | IMAGE_FORMAT_D24X4S4 | 45 | Legact format. |
 | IMAGE_FORMAT_D24FS8 | 46 | Legact format. `X360` format for shadowmaps. Should be visible as a colored rendertarget and used as a shadowmap. See [Advanced DX9 Capabilities for ATI Radeon Cards](https://swiborg.com/download/dev/pdf/(amd)-advanced-dx9-capabilities-for-ati-radeon-cards.pdf), chapter: *Depth Texture Formats: DF16 and DF24*.  |
 | IMAGE_FORMAT_D16_SHADOW | 47 | Hardware depth format, used by ProjectTextures. Same as `IMAGE_FORMAT_D16`. |
