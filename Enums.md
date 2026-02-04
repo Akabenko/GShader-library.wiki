@@ -28,7 +28,7 @@ Or on any DirectX or operating systems — Windows or Linux:
 | IMAGE_FORMAT_UVLX8888 | 26 | **.vtf** format. |
 | IMAGE_FORMAT_R32F | 27 | Single-channel 32-bit floating point. Good choise for colored depth buffer: [render.GetResolvedFullFrameDepth](https://wiki.facepunch.com/gmod/render.GetResolvedFullFrameDepth). Useful for vertex textures. |
 | IMAGE_FORMAT_RGB323232F | 28 | D3D9 does **not have** this format. |
-| IMAGE_FORMAT_RGBA32323232F | 29 | Useful for vertex textures, storing WorldPos, also for Moment Shadow Mapping, Exponential Variance Shadow Mapping (EVSM4). |
+| IMAGE_FORMAT_RGBA32323232F | 29 | Useful for vertex textures, storing WorldPos, also for Moment Shadow Mapping, Exponential Variance Shadow Mapping (EVSM4). Useful for vertex textures. |
 
 ### `x86-64` Image formats
 Image formats from CS:GO.
