@@ -51,7 +51,7 @@ Image formats from CS:GO.
 | IMAGE_FORMAT_D24X8 | 44 | Potentially works. ToGL. |
 | IMAGE_FORMAT_D24X4S4 | 45 | Legact format. |
 | IMAGE_FORMAT_D24FS8 | 46 | Legact format. Potentially works for Intel UHD. `X360` format for shadowmaps. Should be visible as a colored rendertarget and used as a shadowmap. See [Advanced DX9 Capabilities for ATI Radeon Cards](https://swiborg.com/download/dev/pdf/(amd)-advanced-dx9-capabilities-for-ati-radeon-cards.pdf), chapter: *Depth Texture Formats: DF16 and DF24*.  |
-| IMAGE_FORMAT_D16_SHADOW | 47 | Hardware depth format, used by ProjectTextures. Same as `IMAGE_FORMAT_D16`. |
+| IMAGE_FORMAT_D16_SHADOW | 47 | Hardware depth format, used by ProjectTextures. Same as `IMAGE_FORMAT_D16`. AMD users can use `-forceatifetch4` CommandLine to force `DF16`. |
 | IMAGE_FORMAT_D24X8_SHADOW | 48 | 24 bit depth, 8 bit stencil. For example you can upgrade ProjectTexture shadowmap from `IMAGE_FORMAT_D24X8_SHADOW` to `IMAGE_FORMAT_D24X8_SHADOW`.<br>`-tools` command line param force this format for shadowmaps. |
 | IMAGE_FORMAT_LINEAR_BGRX888 | 49 | LINEAR formats works only for Xbox. Supporting these specific formats as non-tiled for procedural cpu access. |
 | IMAGE_FORMAT_LINEAR_RGBA8888 | 50 |  |
