@@ -289,7 +289,7 @@ Bugs:
 
 Once you've done all this, you can add shadow filtering like software PCF, PCSS, VSM, ESM, EVSM, MSM and more complex algorithms like CSM, RSM, Volumetric light.
 
-# Snow shader
+# Post-process Snow
 1. Make pixel shader:
 ```hlsl
 #include "common_octahedron_encoding.h"
