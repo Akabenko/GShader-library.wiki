@@ -292,6 +292,8 @@ Once you've done all this, you can add shadow filtering like software PCF, PCSS,
 # Snow shader
 1. Make pixel shader:
 ```hlsl
+#include "common_octahedron_encoding.h"
+
 sampler WPDepth : register(s0);
 sampler NTBuffer : register(s1);
 sampler SnowTex : register(s2);
@@ -309,7 +311,7 @@ half4 main(PS_IN i) : COLOR0
     if (depth == 0.00025) discard; // remove snow from sky
     float4 normals_tangents = tex2Dlod(NTBuffer, texcoord);
     float3 N = Decode(normals_tangents.xy);
-    
+    return half4(0,0,0,1);
 }
 ```
 
