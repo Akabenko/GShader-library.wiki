@@ -288,3 +288,29 @@ Bugs:
 - No treesway, basetexturetranfsorm support.
 
 Once you've done all this, you can add shadow filtering like software PCF, PCSS, VSM, ESM, EVSM, MSM and more complex algorithms like CSM, RSM, Volumetric light.
+
+# Snow shader
+1. Make pixel shader:
+```hlsl
+sampler WPDepth : register(s0);
+sampler NTBuffer : register(s1);
+sampler SnowTex : register(s2);
+
+struct PS_IN {
+    float2 ppos : VPOS;
+    float tc0 : TEXCOORD0;
+}
+
+half4 main(PS_IN i) : COLOR0
+{
+    float4 texcoord = float4(i.tc0, 0, 0);
+    float4 wpdepth = tex2Dlod(WPDepth, texcoord);
+    float depth = wpdepth.a;
+    if (depth == 0.00025) discard; // remove snow from sky
+    float4 normals_tangents = tex2Dlod(NTBuffer, texcoord);
+    float3 N = Decode(normals_tangents.xy);
+    
+}
+```
+
+
