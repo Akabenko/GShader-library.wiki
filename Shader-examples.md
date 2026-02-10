@@ -315,4 +315,14 @@ half4 main(PS_IN i) : COLOR0
 }
 ```
 
+2. Make material.
 
+3. Draw shader.
+```lua
+local mat_snow = Material("pp/my_snow")
+
+hook.Add("PreDrawEffects", "MySnow", function()
+    render.SetMaterial(mat_snow)
+    render.DrawScreenQuad()
+end)
+```
