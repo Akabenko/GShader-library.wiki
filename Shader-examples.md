@@ -311,7 +311,10 @@ half4 main(PS_IN i) : COLOR0
     if (depth == 0.00025) discard; // remove snow from sky
     float4 normals_tangents = tex2Dlod(NTBuffer, texcoord);
     float3 N = Decode(normals_tangents.xy);
-    return half4(0,0,0,1);
+    float3 worldPos = 1 / wpdepth.xyz;
+    float2 snow_uv = worldPos.yz / 200;
+    half3 snow = tex2D(SnowTex, snow_uv).rgb;
+    return half4(snow,1);
 }
 ```
 
