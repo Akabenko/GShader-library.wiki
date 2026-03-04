@@ -10,7 +10,7 @@ bit.bor(4, 8, 256, 512), 0, IMAGE_FORMAT_I8)
 hook.Add("RenderScreenspaceEffects", "MRT_2D_Context", function()    
     render.SetRenderTargetEx(1, rt_mask) -- writes COLOR1 to rendertarget
     render.SetMaterial(mat)
-    render.Draw3DScreenQuad()
+    shaderlib.Draw3DScreenQuad()
     render.SetRenderTargetEx(1)
 end )
 ```
