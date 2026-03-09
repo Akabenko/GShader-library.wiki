@@ -70,6 +70,7 @@ float depth = wpdepth.a;
 Sky detection. Later sky was `depth == 1`. But after normalizing, this value shifted: `1 / 1 / 4000 = 0.00025`. So:
 ```hlsl
 bool sky = depth == 0.00025;
+if (sky) discard; // or return float4(0,0,0,0);
 ```
 # `_rt_NormalsTangents`
 This rt store packed reconstructed `WorldNormals` and packed reconstructed `Tangents` and `sign`. Reconstruction based on `_rt_WPDepth`.
