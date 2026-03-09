@@ -62,7 +62,7 @@ RT Layers:
 
 So you should to unpack `worldPos` if u want to use it:
 ```hlsl
-float4 wpdepth = tex2Dlod(ResolvedDepthTex, float4(uv,0,0));
+float4 wpdepth = tex2Dlod(WPDepthBuffer, float4(uv,0,0));
 float3 worldPos = 1 / wpdepth.xyz;
 float depth = wpdepth.a;
 ```
