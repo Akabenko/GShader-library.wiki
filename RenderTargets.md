@@ -42,6 +42,7 @@ Sky detection:
 Without normalizing of resolved depth sky is a:
 ```hlsl
 bool sky = depth == 1;
+if (sky) discard; // or return float4(0,0,0,0);
 ```
 But this not means, that `1` is last value of depth buffer. After `1` here other numbers: `1.1`, `1.2`, `2`, `3`, `4`, `5` ... etc. Thats why we normalized this buffer.
 # `_rt_WPDepth`
