@@ -34,7 +34,7 @@ Return Otho View Projection matrix.
 ### [table](https://wiki.facepunch.com/gmod/table) shaderlib.GetViewProjZ( [table](https://wiki.facepunch.com/gmod/table) [viewSetup](https://wiki.facepunch.com/gmod/render.GetViewSetup) )
 Return [table](https://wiki.facepunch.com/gmod/table) as table with keys: `x`, `y`, `z`, `w`.
 
-### [biik](https://wiki.facepunch.com/gmod/bool) shaderlib.CanDrawEffects( [table](https://wiki.facepunch.com/gmod/table) [viewSetup](https://wiki.facepunch.com/gmod/render.GetViewSetup) )
+### [bool](https://wiki.facepunch.com/gmod/bool) shaderlib.CanDrawEffects( [table](https://wiki.facepunch.com/gmod/table) [viewSetup](https://wiki.facepunch.com/gmod/render.GetViewSetup) )
 Check current rt name in blacklist:
 - `_rt_waterreflection`
 - `_rt_waterrefraction`
