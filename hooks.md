@@ -13,5 +13,5 @@ Use this hook for drawing deffered Snow shader or dirt shader on world.
 Use this hook to Draw CSM, custom lighting.
 
 ### PostDrawReconstructionEffects
-Use this hook for pp effects like SSAO, worked after lighting.
+Use this hook for pp effects, worked after lighting. Like SSAO or SSSS.
 
