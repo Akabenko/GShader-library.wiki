@@ -5,6 +5,13 @@ Works on [PreDrawEffects](https://wiki.facepunch.com/gmod/GM:PreDrawEffects) hoo
 This hook used for drawing 3D skybox support for depth buffer.
 
 ### PostDrawReconstruction
+
 ### PostDrawReconstructionPreEffects
+Use this hook for drawing deffered Snow shader or dirt shader on world.
+
 ### PostDrawReconstructionLighting
+Use this hook to Draw CSM, custom lighting.
+
 ### PostDrawReconstructionEffects
+Use this hook for pp effects, worked after lighting.
+
