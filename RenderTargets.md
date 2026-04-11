@@ -128,10 +128,11 @@ float3x3 TBN = float3x3(tangents, binormals, worldNormal);
 Flaws:<br>
 Reconstructed WorldNormals lost smooth of geometry. This will be an obstacle to creating shaders for you. For example, I only had to do Screen Space Reflection (SSR) for brushes because they rarely have smooth, but not for displacements or models. Otherwise, the `SSR` would have a "broken glass" effect. Therefore, I propose to derive `WorldNormals` with `Depth` from [SSAO_DepthPass()](https://github.com/ValveSoftware/source-sdk-2013/blob/11a677c349b149b2f77184dc903e6bb17f8df69b/src/game/client/viewrender.cpp#L5576), using [Multiple Render Targets (Direct3D 9)](https://learn.microsoft.com/en-us/windows/win32/direct3d9/multiple-render-targets). [#2999 request](https://github.com/Facepunch/garrysmod-requests/issues/2999).
 # `_rt_Bump`
-This rt store native bumps from brushes.
+This rt store native bumps from brushes. Models is black. Water marked as red color.
 
 <img width="590" height="760" alt="image" src="https://github.com/user-attachments/assets/e0880ea0-eb23-49b9-a2b0-06898f39cb91" />
 
 RT Layers:
 - `.RGB` — Bumps.
+- `.R == 1` is Water mask.
 - `.A` — Specular Mask.
