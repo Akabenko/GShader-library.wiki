@@ -35,7 +35,7 @@ Return Otho View Projection matrix.
 Return [table](https://wiki.facepunch.com/gmod/table) as table with keys: `x`, `y`, `z`, `w`.
 
 ### [bool](https://wiki.facepunch.com/gmod/bool) shaderlib.CanDrawEffects( [table](https://wiki.facepunch.com/gmod/table) [viewSetup](https://wiki.facepunch.com/gmod/render.GetViewSetup) )
-Check current rt name in blacklist:
+Check current viewid (allow only id 0 and id 4) and `GetRenderTarget()` name in blacklist table:
 - `_rt_waterreflection`
 - `_rt_waterrefraction`
 - `arc9_gunscreen`
