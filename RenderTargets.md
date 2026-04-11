@@ -130,6 +130,8 @@ Reconstructed WorldNormals lost smooth of geometry. This will be an obstacle to 
 # `_rt_Bump`
 This rt store native bumps from brushes.
 
+<img width="590" height="760" alt="image" src="https://github.com/user-attachments/assets/e0880ea0-eb23-49b9-a2b0-06898f39cb91" />
+
 RT Layers:
 - `.RGB` — Bumps.
 - `.A` — Specular Mask.
