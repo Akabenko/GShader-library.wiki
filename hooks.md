@@ -15,3 +15,4 @@ Use this hook to Draw CSM, custom lighting.
 ### PostDrawReconstructionEffects
 Use this hook for pp effects, worked after lighting. Like SSAO or SSSS.
 
+But anyway you can use any default hook of [Render Order](https://wiki.facepunch.com/gmod/Render_Order).
