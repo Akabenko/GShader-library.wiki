@@ -46,10 +46,10 @@ Check current viewid (allow only id 0 and id 4) and `GetRenderTarget()` name in 
 - `arccw_rtmat_cheap`
 - `arccw_rtmat_spare`
 - `tfa_rt_screeno_*`
+***
+### [ITexture](https://wiki.facepunch.com/gmod/ITexture) shaderlib.CreateLUT( [string](https://wiki.facepunch.com/gmod/string) name, [number](https://wiki.facepunch.com/gmod/number) w, [number](https://wiki.facepunch.com/gmod/number) h, [IMAGE_FORMAT](https://wiki.facepunch.com/gmod/Enums/IMAGE_FORMAT) format )
+Create a LUT texture, format arg is optional. By default used `IMAGE_FORMAT_RGBA32323232F`, but you can use `IMAGE_FORMAT_RGBA16161616F`. This function clear rendertarget of Lut on creating by setting black colors. Thats why alpha channel is white on creating.
 
 ### shaderlib.WritePixel( [ITexture](https://wiki.facepunch.com/gmod/ITexture) lut, [number](https://wiki.facepunch.com/gmod/number) x, [number](https://wiki.facepunch.com/gmod/number) y, [Color](https://wiki.facepunch.com/gmod/Color) color )
 ### shaderlib.WritePixel( [ITexture](https://wiki.facepunch.com/gmod/ITexture) lut, [number](https://wiki.facepunch.com/gmod/number) x, [number](https://wiki.facepunch.com/gmod/number) y, [number](https://wiki.facepunch.com/gmod/number) r, [number](https://wiki.facepunch.com/gmod/number) g, [number](https://wiki.facepunch.com/gmod/number) b, [number](https://wiki.facepunch.com/gmod/number) a)
 Allow to write float numbers on input pixel. Useful to store light data — position, colors, lightAtten.
-
-### [ITexture](https://wiki.facepunch.com/gmod/ITexture) shaderlib.CreateLUT( [string](https://wiki.facepunch.com/gmod/string) name, [number](https://wiki.facepunch.com/gmod/number) w, [number](https://wiki.facepunch.com/gmod/number) h, [IMAGE_FORMAT](https://wiki.facepunch.com/gmod/Enums/IMAGE_FORMAT) format )
-Create a LUT texture, format arg is optional. By default used `IMAGE_FORMAT_RGBA32323232F`, but you can use `IMAGE_FORMAT_RGBA16161616F`. This function clear rendertarget of Lut on creating by setting black colors. Thats why alpha channel is white on creating.
