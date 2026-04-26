@@ -27,8 +27,8 @@ By default `_rt_ResolvedFullFrameDepth` has `IMAGE_FORMAT_RGBA8888`. GShader lib
 ```lua
 GetRenderTargetEx( render.GetResolvedFullFrameDepth():GetName(), ScrW(), ScrH(),
     RT_SIZE_FULL_FRAME_BUFFER,
-    MATERIAL_RT_DEPTH_NONE,
-    bit.bor(4, 8, 256, 512, 32768, 65536),
+    MATERIAL_RT_DEPTH_ONLY,
+    bit.bor(4, 8, 256, 512),
     0,
     IMAGE_FORMAT_R32F
 )
