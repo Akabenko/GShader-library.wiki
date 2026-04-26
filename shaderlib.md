@@ -53,3 +53,15 @@ Create a LUT texture, format arg is optional. By default used `IMAGE_FORMAT_RGBA
 ### shaderlib.WritePixel( [ITexture](https://wiki.facepunch.com/gmod/ITexture) lut, [number](https://wiki.facepunch.com/gmod/number) x, [number](https://wiki.facepunch.com/gmod/number) y, [Color](https://wiki.facepunch.com/gmod/Color) color )
 ### shaderlib.WritePixel( [ITexture](https://wiki.facepunch.com/gmod/ITexture) lut, [number](https://wiki.facepunch.com/gmod/number) x, [number](https://wiki.facepunch.com/gmod/number) y, [number](https://wiki.facepunch.com/gmod/number) r, [number](https://wiki.facepunch.com/gmod/number) g, [number](https://wiki.facepunch.com/gmod/number) b, [number](https://wiki.facepunch.com/gmod/number) a)
 Allow to write float numbers on input pixel. Useful to store light data — position, colors, lightAtten.
+Example:
+```lua
+local lut = shaderlib.CreateLUT("_rt_LUT_custom", 8, 16)
+
+for x = 0,lut:Width() do
+	for y = 0,lut:Height() do
+		shaderlib.WritePixel(lut, x,y, math.Rand(0, 0.3123123), math.Rand(0, 0.333), math.Rand(0, 43334.123123), math.Rand(0, 0.23123))
+	end
+end
+```
+<img width="590" height="760" alt="image" src="https://github.com/user-attachments/assets/1e052d40-7811-45d8-8e1f-3f13b8841a63" />
+
