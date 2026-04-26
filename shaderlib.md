@@ -59,7 +59,7 @@ local lut = shaderlib.CreateLUT("_rt_LUT_custom", 8, 16)
 
 for x = 0,lut:Width() do
 	for y = 0,lut:Height() do
-		shaderlib.WritePixel(lut, x,y, math.Rand(0, 0.3123123), math.Rand(0, 0.333), math.Rand(0, 43334.123123), math.Rand(0, 0.23123))
+		shaderlib.WritePixel(lut, x,y, math.Rand(0, 0.3123), math.Rand(0, 0.333), math.Rand(0, 434.3123), math.Rand(0, 0.231))
 	end
 end
 ```
