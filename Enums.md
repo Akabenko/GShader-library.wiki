@@ -87,6 +87,8 @@ Image formats from TF2 for `main` and `dev` Branches.
 | IMAGE_FORMAT_ATI1N | 37 |  |
 | IMAGE_FORMAT_ATI2N | 38 |  |
 
+<img width="1074" height="72" alt="image" src="https://github.com/user-attachments/assets/4e90bbe8-6911-497c-937f-0f3185d9d191" />
+
 # Other boolean enums
 Detecting of third party graphic software.
 - GSHADER
