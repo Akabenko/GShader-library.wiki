@@ -47,6 +47,6 @@ Check current viewid (allow only id 0 and id 4) and `GetRenderTarget()` name in 
 - `arccw_rtmat_spare`
 - `tfa_rt_screeno_*`
 
-### shaderlib.WritePixel( [ITexture](https://wiki.facepunch.com/gmod/ITexture)](https://wiki.facepunch.com/gmod/ITexture) lut, [number](https://wiki.facepunch.com/gmod/number) x, [number](https://wiki.facepunch.com/gmod/number) y, [Color](https://wiki.facepunch.com/gmod/Color) color )
-### shaderlib.WritePixel( [ITexture](https://wiki.facepunch.com/gmod/ITexture)](https://wiki.facepunch.com/gmod/ITexture) lut, [number](https://wiki.facepunch.com/gmod/number) x, [number](https://wiki.facepunch.com/gmod/number) y, [number](https://wiki.facepunch.com/gmod/number) r, [number](https://wiki.facepunch.com/gmod/number) g, [number](https://wiki.facepunch.com/gmod/number) b, [number](https://wiki.facepunch.com/gmod/number) a) )
+### shaderlib.WritePixel( [ITexture](https://wiki.facepunch.com/gmod/ITexture) lut, [number](https://wiki.facepunch.com/gmod/number) x, [number](https://wiki.facepunch.com/gmod/number) y, [Color](https://wiki.facepunch.com/gmod/Color) color )
+### shaderlib.WritePixel( [[ITexture](https://wiki.facepunch.com/gmod/ITexture) lut, [number](https://wiki.facepunch.com/gmod/number) x, [number](https://wiki.facepunch.com/gmod/number) y, [number](https://wiki.facepunch.com/gmod/number) r, [number](https://wiki.facepunch.com/gmod/number) g, [number](https://wiki.facepunch.com/gmod/number) b, [number](https://wiki.facepunch.com/gmod/number) a) )
 
