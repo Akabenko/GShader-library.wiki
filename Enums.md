@@ -91,8 +91,8 @@ Image formats from TF2 for `main` and `dev` Branches.
 
 # Other boolean enums
 Detecting of third party graphic software.
-- GSHADER
-- [RESHADE](https://github.com/crosire/reshade) — Reshade detection by reading `d3d9.dll`.
-- [DGVOODOO](https://github.com/dege-diosg/dgVoodoo2) — detect by file `dgVoodoo.conf` check.
-- [DXVK](https://github.com/doitsujin/DXVK) — Vulkan detection by reading `d3d9.dll`.
-- DXVK_VERSION
+- **GSHADER**
+- [**RESHADE**](https://github.com/crosire/reshade) — Reshade detection by reading `d3d9.dll`.
+- [**DGVOODOO**](https://github.com/dege-diosg/dgVoodoo2) — detect by file `dgVoodoo.conf` check.
+- [**DXVK**](https://github.com/doitsujin/DXVK) — Vulkan detection by reading `d3d9.dll`.
+- **DXVK_VERSION**
