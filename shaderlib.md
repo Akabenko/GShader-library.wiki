@@ -18,6 +18,15 @@ HLSL example of using MRT: [wpn_out.h](https://github.com/Akabenko/GShader-libra
 ***
 ### [Matrix](https://wiki.facepunch.com/gmod/Global.Matrix) shaderlib.GetViewMatrix( [Vector](https://wiki.facepunch.com/gmod/Vector) pos, [Angle](https://wiki.facepunch.com/gmod/Angle) ang )
 Return View matrix.
+### [Matrix](https://wiki.facepunch.com/gmod/Global.Matrix) shaderlib.GetViewSpaceMatrix( [Vector](https://wiki.facepunch.com/gmod/Vector) pos, [Angle](https://wiki.facepunch.com/gmod/Angle) ang )
+Return View matrix. Needed for Screen Space Normals. Same as `shaderlib.GetViewMatrix`, but used positive forward direction.
+```cpp
+float3x3 ViewMatrix : register(c11);
+// main func:
+float3 N_view = normalize(mul(worldNormals, ViewMatrix));
+```
+<img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/2dd4f277-07f9-4b0f-83eb-1e4f2162a140" />
+
 ***
 ### [Matrix](https://wiki.facepunch.com/gmod/Global.Matrix) shaderlib.GetProjMatrix( [table](https://wiki.facepunch.com/gmod/table) [viewSetup](https://wiki.facepunch.com/gmod/render.GetViewSetup) )
 Return Projection matrix.
