@@ -76,8 +76,8 @@ end
 <img width="590" height="760" alt="image" src="https://github.com/user-attachments/assets/1e052d40-7811-45d8-8e1f-3f13b8841a63" />
 <br>
 ***
-### [table](https://wiki.facepunch.com/gmod/table) shaderlib.GetHeadlightEffect()
-Returns flashlight data of LocalPlayer. Example of PrintTable:
+### [table](https://wiki.facepunch.com/gmod/table) shaderlib.GetHeadlightEffect()<br>
+Returns flashlight data of LocalPlayer. Example of PrintTable:<br>
 ```cpp
 ["m_Color"]:
 		["a"]	=	0
