@@ -56,6 +56,32 @@ Check current viewid (allow only id 0 and id 4) and `GetRenderTarget()` name in 
 - `arccw_rtmat_spare`
 - `tfa_rt_screeno_*`
 ***
+### [table](https://wiki.facepunch.com/gmod/table) shaderlib.GetHeadlightEffect()<br>
+Returns flashlight data of LocalPlayer. Example of PrintTable:<br>
+```cpp
+["m_Color"]:
+		["a"]	=	0
+		["b"]	=	255
+		["g"]	=	255
+		["r"]	=	255
+["m_FarZ"]	=	750
+["m_NearZ"]	=	4.8
+["m_bEnableShadows"]	=	true
+["m_fConstantAtten"]	=	0
+["m_fHorizontalFOVDegrees"]	=	45
+["m_fLinearAtten"]	=	100
+["m_fQuadraticAtten"]	=	0
+["m_fVerticalFOVDegrees"]	=	30
+["m_flShadowAtten"]	=	0.34999999403954
+["m_flShadowDepthBias"]	=	0.0010000000474975
+["m_flShadowMapResolution"]	=	4446
+["m_flShadowSlopeScaleDepthBias"]	=	2
+["m_nSpotlightTextureFrame"]	=	0
+["m_pSpotlightTexture"]	=	Texture [effects/flashlight001]
+["m_quatOrientation"]	=	8.471 -149.509 0.000
+["m_vecLightOrigin"]	=	-2715.422607 -1528.729980 -99.547180
+```
+***
 ### [ITexture](https://wiki.facepunch.com/gmod/ITexture) shaderlib.CreateLUT( [string](https://wiki.facepunch.com/gmod/string) name, [number](https://wiki.facepunch.com/gmod/number) w, [number](https://wiki.facepunch.com/gmod/number) h, [IMAGE_FORMAT](https://wiki.facepunch.com/gmod/Enums/IMAGE_FORMAT) format )
 Create a LUT texture, format arg is optional. By default used `IMAGE_FORMAT_RGBA32323232F`, but you can use `IMAGE_FORMAT_RGBA16161616F`. This function clear rendertarget of Lut on creating by setting black colors. Thats why alpha channel is white on creating.
 
@@ -74,7 +100,4 @@ for x = 0,lut:Width() do
 end
 ```
 <img width="590" height="760" alt="image" src="https://github.com/user-attachments/assets/1e052d40-7811-45d8-8e1f-3f13b8841a63" />
-<br>
-***
-### [table](https://wiki.facepunch.com/gmod/table) shaderlib.GetHeadlightEffect()<br>
-Returns flashlight data of LocalPlayer. Example of PrintTable:<br>
+
