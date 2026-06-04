@@ -57,7 +57,11 @@ Check current viewid (allow only id 0 and id 4) and `GetRenderTarget()` name in 
 - `tfa_rt_screeno_*`
 ***
 ### [table](https://wiki.facepunch.com/gmod/table) shaderlib.GetHeadlightEffect()<br>
-Returns flashlight data of LocalPlayer. Example of PrintTable:<br>
+Returns flashlight data of LocalPlayer.
+
+<details>
+  <summary>PrintTable result:</summary>
+
 ```cpp
 ["m_Color"]:
 		["a"]	=	0
@@ -81,6 +85,8 @@ Returns flashlight data of LocalPlayer. Example of PrintTable:<br>
 ["m_quatOrientation"]	=	8.471 -149.509 0.000
 ["m_vecLightOrigin"]	=	-2715.422607 -1528.729980 -99.547180
 ```
+
+</details>
 ***
 ### [ITexture](https://wiki.facepunch.com/gmod/ITexture) shaderlib.CreateLUT( [string](https://wiki.facepunch.com/gmod/string) name, [number](https://wiki.facepunch.com/gmod/number) w, [number](https://wiki.facepunch.com/gmod/number) h, [IMAGE_FORMAT](https://wiki.facepunch.com/gmod/Enums/IMAGE_FORMAT) format )
 Create a LUT texture, format arg is optional. By default used `IMAGE_FORMAT_RGBA32323232F`, but you can use `IMAGE_FORMAT_RGBA16161616F`. This function clear rendertarget of Lut on creating by setting black colors. Thats why alpha channel is white on creating.
