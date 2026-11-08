@@ -30,7 +30,7 @@ Or on any DirectX or operating systems — Windows or Linux:
 | IMAGE_FORMAT_RGB323232F | 28 | D3D9 does **not have** this format. |
 | IMAGE_FORMAT_RGBA32323232F | 29 | Useful for vertex textures, storing WorldPos, also for Moment Shadow Mapping, Exponential Variance Shadow Mapping (EVSM4). Useful for vertex textures. |
 
-### `x86-64` Image formats
+### `x86-64` Image formats (x86-64 will be removed from Gmod)
 Image formats from CS:GO.
 | Image format | Value | Description |
 |---|:---:|---|
@@ -86,8 +86,6 @@ Image formats from TF2 for `main` and `dev` Branches.
 | IMAGE_FORMAT_NV_NULL | 36 |  |
 | IMAGE_FORMAT_ATI1N | 37 |  |
 | IMAGE_FORMAT_ATI2N | 38 |  |
-
-<img width="1074" height="72" alt="image" src="https://github.com/user-attachments/assets/4e90bbe8-6911-497c-937f-0f3185d9d191" />
 
 # Other boolean enums
 Detecting of third party graphic software.
